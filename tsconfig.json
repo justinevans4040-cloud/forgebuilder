@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "noUncheckedIndexedAccess": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true
+  },
+  "include": [],
+  "references": [
+    { "path": "./packages/schema" },
+    { "path": "./packages/design-tokens" },
+    { "path": "./packages/localization" },
+    { "path": "./packages/learner-state" },
+    { "path": "./packages/terminal-forge-sdk" },
+    { "path": "./packages/store-packaging" },
+    { "path": "./packages/lesson-engine" },
+    { "path": "./packages/ui-components" },
+    { "path": "./apps/cli" }
+  ]
+}

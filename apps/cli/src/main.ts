@@ -1,0 +1,259 @@
+import { mkdir, readFile, readdir, writeFile, cp, access } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { AppManifest, COMPANY_NAME, LessonManifest, AssessmentManifest, SimulationManifest, TerminalLabManifest, LocalizationBundle } from "@forgefront/schema";
+import { assertBilingualParity } from "@forgefront/localization";
+import { evaluatePackagingGate } from "@forgefront/store-packaging";
+import { assertLessonFlow } from "@forgefront/lesson-engine";
+import { TfScenarioManifest } from "@forgefront/terminal-forge-sdk";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+function repoRoot(): string {
+  // dist/ -> apps/cli -> repo root
+  return path.resolve(__dirname, "../../..");
+}
+
+function templateRoot(): string {
+  return path.join(repoRoot(), "templates", "subject-app");
+}
+
+export async function main(argv: string[]): Promise<void> {
+  const [cmd, ...rest] = argv;
+  switch (cmd) {
+    case "new":
+      await cmdNew(rest[0]);
+      break;
+    case "add":
+      await cmdAdd(rest);
+      break;
+    case "validate":
+      await cmdValidate(rest[0] ?? ".");
+      break;
+    case "dev":
+      console.log("Run: npm run dev  (inside the generated app directory)");
+      break;
+    case "test":
+      console.log("Run: npm test  (repo root) or npm test inside an example app");
+      break;
+    case "build":
+      if (rest[0] === "windows") {
+        console.log("Run electron-builder inside the generated app after npm run build.");
+        console.log("Release is BLOCKED until packaging.blockedUntilResolved is empty.");
+      } else {
+        console.log("Run: npm run build  (repo root or generated app)");
+      }
+      break;
+    case "doctor":
+      await cmdDoctor();
+      break;
+    case "help":
+    case undefined:
+      printHelp();
+      break;
+    default:
+      throw new Error(`Unknown command: ${cmd}\n\n${helpText()}`);
+  }
+}
+
+function printHelp(): void {
+  console.log(helpText());
+}
+
+function helpText(): string {
+  return `forge — ForgeFront Systems app factory
+
+Usage:
+  forge new <app-id>          Scaffold a subject app (category id)
+  forge add <kind> <id>       Add lesson|assessment|simulation|terminal-lab
+  forge validate [path]       Validate manifests + bilingual parity
+  forge doctor                Environment + company-name checks
+  forge dev | test | build | build windows
+`;
+}
+
+async function cmdDoctor(): Promise<void> {
+  const node = process.versions.node;
+  const major = Number(node.split(".")[0]);
+  const okNode = major >= 20;
+  console.log(`Node: ${node} ${okNode ? "OK" : "NEED >=20"}`);
+  console.log(`Company: ${COMPANY_NAME}`);
+  console.log(`Template: ${templateRoot()}`);
+  try {
+    await access(templateRoot());
+    console.log("Template present: yes");
+  } catch {
+    console.log("Template present: NO");
+    process.exitCode = 1;
+  }
+  if (!okNode) process.exitCode = 1;
+}
+
+async function cmdNew(appId: string | undefined): Promise<void> {
+  if (!appId) throw new Error("Usage: forge new <app-id>");
+  if (!/^[a-z][a-z0-9-]*$/.test(appId)) {
+    throw new Error("app-id must be lowercase kebab-case (category id)");
+  }
+
+  const outDir = path.join(repoRoot(), "examples", appId);
+  try {
+    await access(outDir);
+    throw new Error(`Target already exists: ${outDir}`);
+  } catch (e) {
+    if (e instanceof Error && e.message.startsWith("Target already exists")) throw e;
+    if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e;
+  }
+
+  const displayTitle = titleCase(appId);
+  const vars: Record<string, string> = {
+    APP_ID: appId,
+    APP_TITLE: displayTitle,
+    APP_PACKAGE: appId.replace(/-/g, ""),
+    COMPANY_NAME,
+    YEAR: String(new Date().getFullYear()),
+  };
+
+  await mkdir(path.dirname(outDir), { recursive: true });
+  await copyTemplate(templateRoot(), outDir, vars);
+  console.log(`Created examples/${appId}`);
+  console.log(`Next: cd examples/${appId} && npm install && npm run dev`);
+}
+
+async function copyTemplate(
+  src: string,
+  dest: string,
+  vars: Record<string, string>,
+): Promise<void> {
+  await mkdir(dest, { recursive: true });
+  const entries = await readdir(src, { withFileTypes: true });
+  for (const entry of entries) {
+    const from = path.join(src, entry.name);
+    const toName = replaceVars(entry.name.replace(/__DOT__/g, "."), vars);
+    const to = path.join(dest, toName);
+    if (entry.isDirectory()) {
+      await copyTemplate(from, to, vars);
+    } else {
+      const raw = await readFile(from, "utf8");
+      await writeFile(to, replaceVars(raw, vars), "utf8");
+    }
+  }
+}
+
+function replaceVars(input: string, vars: Record<string, string>): string {
+  let out = input;
+  for (const [k, v] of Object.entries(vars)) {
+    out = out.replaceAll(`{{${k}}}`, v);
+  }
+  return out;
+}
+
+function titleCase(appId: string): string {
+  return appId
+    .split("-")
+    .map((p) => p.toUpperCase())
+    .join(" / ");
+}
+
+async function cmdAdd(args: string[]): Promise<void> {
+  const [kind, id] = args;
+  if (!kind || !id) throw new Error("Usage: forge add <lesson|assessment|simulation|terminal-lab> <id>");
+  const cwd = process.cwd();
+  const contentDir = path.join(cwd, "content");
+  await mkdir(contentDir, { recursive: true });
+  switch (kind) {
+    case "lesson":
+      await writeFile(
+        path.join(contentDir, `lessons/${id}.json`),
+        JSON.stringify(
+          {
+            id,
+            moduleId: "module-1",
+            order: 99,
+            titleKey: `lesson.${id}.title`,
+            summaryKey: `lesson.${id}.summary`,
+            estimatedMinutes: 15,
+            blocks: [
+              { type: "theory", id: `${id}-theory`, titleKey: `lesson.${id}.theory.title`, bodyKey: `lesson.${id}.theory.body` },
+              { type: "reflection", id: `${id}-reflect`, titleKey: `lesson.${id}.reflect.title`, promptKey: `lesson.${id}.reflect.prompt` },
+            ],
+          },
+          null,
+          2,
+        ) + "\n",
+      );
+      console.log(`Added lesson stub content/lessons/${id}.json — add EN/ES keys before validate`);
+      break;
+    case "assessment":
+    case "simulation":
+    case "terminal-lab":
+      console.log(`Stub: create content/${kind}s/${id}.json manually or extend CLI`);
+      break;
+    default:
+      throw new Error(`Unknown kind: ${kind}`);
+  }
+}
+
+async function cmdValidate(target: string): Promise<void> {
+  const root = path.isAbsolute(target) ? target : path.resolve(process.cwd(), target);
+  const manifestPath = path.join(root, "content", "app.manifest.json");
+  const raw = JSON.parse(await readFile(manifestPath, "utf8"));
+  const manifest = AppManifest.parse(raw);
+
+  if (manifest.companyName !== COMPANY_NAME) {
+    throw new Error(`Company name drift: ${manifest.companyName}`);
+  }
+
+  const en = LocalizationBundle.parse(
+    JSON.parse(await readFile(path.join(root, "content", "i18n", "en.json"), "utf8")),
+  );
+  const es = LocalizationBundle.parse(
+    JSON.parse(await readFile(path.join(root, "content", "i18n", "es.json"), "utf8")),
+  );
+  const parity = assertBilingualParity(en.strings, es.strings);
+  if (!parity.ok) {
+    throw new Error(
+      `Bilingual parity failed. missingInEs=${parity.missingInEs.join(",")} emptyInEs=${parity.emptyInEs.join(",")}`,
+    );
+  }
+
+  const lessonsDir = path.join(root, "content", "lessons");
+  const lessonFiles = (await readdir(lessonsDir)).filter((f) => f.endsWith(".json"));
+  for (const f of lessonFiles) {
+    const lesson = LessonManifest.parse(
+      JSON.parse(await readFile(path.join(lessonsDir, f), "utf8")),
+    );
+    assertLessonFlow(lesson);
+  }
+
+  for (const sub of ["assessments", "simulations", "terminal-labs"] as const) {
+    const dir = path.join(root, "content", sub);
+    try {
+      const files = (await readdir(dir)).filter((f) => f.endsWith(".json"));
+      for (const f of files) {
+        const data = JSON.parse(await readFile(path.join(dir, f), "utf8"));
+        if (sub === "assessments") AssessmentManifest.parse(data);
+        if (sub === "simulations") SimulationManifest.parse(data);
+        if (sub === "terminal-labs") {
+          TerminalLabManifest.parse(data);
+          const tfPath = path.join(root, "content", "tf-scenarios", `${data.scenarioId}.json`);
+          const tf = TfScenarioManifest.parse(JSON.parse(await readFile(tfPath, "utf8")));
+          if (tf.scenarioId !== data.scenarioId) {
+            throw new Error(`TF scenario id mismatch in ${f}`);
+          }
+        }
+      }
+    } catch (e) {
+      if ((e as NodeJS.ErrnoException).code === "ENOENT") continue;
+      throw e;
+    }
+  }
+
+  const gate = evaluatePackagingGate(manifest);
+  console.log(`Validated ${manifest.appId} @ ${root}`);
+  console.log(`Packaging canRelease=${gate.canRelease}`);
+  if (gate.blockers.length) console.log(`Blockers: ${gate.blockers.join(", ")}`);
+  if (gate.warnings.length) console.log(`Warnings: ${gate.warnings.join("; ")}`);
+  if (!gate.canRelease) {
+    console.log("(Expected) Store release blocked until placeholders resolved.");
+  }
+}

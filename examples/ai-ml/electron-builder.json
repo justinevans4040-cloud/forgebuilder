@@ -1,0 +1,20 @@
+{
+  "appId": "com.forgefrontsystems.aiml",
+  "productName": "AI / ML",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*"
+  ],
+  "win": {
+    "target": ["nsis"],
+    "icon": "assets/icons/placeholder-icon.ico"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true
+  },
+  "publish": null
+}

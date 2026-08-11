@@ -1,0 +1,29 @@
+{
+  "appId": "smoke-app",
+  "displayNameKey": "app.title",
+  "companyName": "ForgeFront Systems",
+  "version": "0.1.0",
+  "locales": ["en", "es"],
+  "defaultLocale": "en",
+  "modules": [
+    {
+      "id": "module-1",
+      "titleKey": "module.1.title",
+      "lessonIds": ["sample-lesson-01"]
+    }
+  ],
+  "terminalForge": {
+    "sdkContractVersion": "0.1.0",
+    "handoffPreviewOnly": true
+  },
+  "packaging": {
+    "packageIdentityName": "ForgeFrontSystems.smokeapp.Placeholder",
+    "publisherDisplayName": "ForgeFront Systems",
+    "blockedUntilResolved": [
+      "partnerCenterIdentity",
+      "finalStoreIcons",
+      "privacyPolicyUrl",
+      "ageRatingsQuestionnaire"
+    ]
+  }
+}

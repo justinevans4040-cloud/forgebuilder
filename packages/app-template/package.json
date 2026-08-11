@@ -1,0 +1,10 @@
+{
+  "name": "@forgefront/app-template",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "File tree and placeholders used by forge new",
+  "exports": {
+    "./package.json": "./package.json"
+  }
+}

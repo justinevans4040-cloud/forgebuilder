@@ -1,0 +1,4 @@
+# Placeholder ICO
+
+Ship blockers include `finalStoreIcons`. Provide a real `.ico` here before Partner Center.
+A 1x1 transparent PNG renamed is not acceptable for Store submission.

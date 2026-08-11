@@ -1,0 +1,20 @@
+{
+  "appId": "com.forgefrontsystems.{{APP_PACKAGE}}",
+  "productName": "{{APP_TITLE}}",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*"
+  ],
+  "win": {
+    "target": ["nsis"],
+    "icon": "assets/icons/placeholder-icon.ico"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true
+  },
+  "publish": null
+}

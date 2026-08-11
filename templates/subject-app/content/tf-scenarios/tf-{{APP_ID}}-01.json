@@ -1,0 +1,11 @@
+{
+  "scenarioId": "tf-{{APP_ID}}-01",
+  "title": "{{APP_TITLE}} intro lab",
+  "mode": "practice",
+  "difficulty": "intro",
+  "objectives": [
+    "Apply the lesson concept in a Terminal Forge practice scenario",
+    "Return structured evidence to the subject app (preview contract)"
+  ],
+  "estimatedMinutes": 15
+}

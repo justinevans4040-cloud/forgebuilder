@@ -1,0 +1,24 @@
+:root {
+  --ff-bg: #0b0b0c;
+  --ff-bg-elevated: #141416;
+  --ff-surface: #1a1a1d;
+  --ff-border: #2a2a2e;
+  --ff-text: #f5f5f5;
+  --ff-text-muted: #a3a3a8;
+  --ff-crimson: #c8102e;
+  --ff-crimson-hover: #e11d3a;
+  --ff-white: #ffffff;
+  --ff-success: #3ddc97;
+  --ff-warning: #f5a524;
+  --ff-danger: #ff4d4f;
+  --ff-font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --ff-font-body: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --ff-font-mono: "Cascadia Code", Consolas, monospace;
+  --ff-space-xs: 4px;
+  --ff-space-sm: 8px;
+  --ff-space-md: 16px;
+  --ff-space-lg: 24px;
+  --ff-space-xl: 40px;
+  --ff-radius-sm: 4px;
+  --ff-radius-md: 8px;
+}

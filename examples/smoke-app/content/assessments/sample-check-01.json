@@ -1,0 +1,18 @@
+{
+  "id": "sample-check-01",
+  "lessonId": "sample-lesson-01",
+  "titleKey": "lesson.sample.check.title",
+  "passThreshold": 0.7,
+  "items": [
+    {
+      "id": "q1",
+      "promptKey": "check.q1.prompt",
+      "choices": [
+        { "id": "a", "labelKey": "check.q1.a", "correct": false },
+        { "id": "b", "labelKey": "check.q1.b", "correct": true },
+        { "id": "c", "labelKey": "check.q1.c", "correct": false }
+      ],
+      "explanationKey": "check.q1.explain"
+    }
+  ]
+}
