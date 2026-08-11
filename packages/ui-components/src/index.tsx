@@ -3,26 +3,36 @@ import type { CSSProperties, ReactNode } from "react";
 export function Shell({
   brand,
   children,
-  nav,
+  sidebar,
+  topRight,
 }: {
   brand: string;
-  nav?: ReactNode;
   children: ReactNode;
+  sidebar?: ReactNode;
+  topRight?: ReactNode;
 }) {
   return (
     <div style={styles.app} data-testid="ff-shell">
-      <header style={styles.header} data-testid="ff-header">
-        <div style={styles.brand} data-testid="ff-brand">
-          {brand}
+      <aside style={styles.sidebar} data-testid="ff-sidebar">
+        <div style={styles.sideBrand}>
+          <div style={styles.brand} data-testid="ff-brand">
+            {brand}
+          </div>
+          <div style={styles.company} data-testid="ff-company">
+            ForgeFront Systems
+          </div>
         </div>
-        <div style={styles.company} data-testid="ff-company">
-          ForgeFront Systems
-        </div>
-        {nav}
-      </header>
-      <main style={styles.main} data-testid="ff-main">
-        {children}
-      </main>
+        {sidebar}
+      </aside>
+      <div style={styles.column}>
+        <header style={styles.header} data-testid="ff-header">
+          <div style={styles.tagline}>{/* filled by page if needed */}</div>
+          <div style={styles.headerRight}>{topRight}</div>
+        </header>
+        <main style={styles.main} data-testid="ff-main">
+          {children}
+        </main>
+      </div>
     </div>
   );
 }
@@ -81,32 +91,61 @@ export function Panel({
 const styles: Record<string, CSSProperties> = {
   app: {
     minHeight: "100vh",
+    display: "grid",
+    gridTemplateColumns: "240px 1fr",
     background: "var(--ff-bg, #0b0b0c)",
     color: "var(--ff-text, #f5f5f5)",
     fontFamily: "var(--ff-font-body, Segoe UI, system-ui, sans-serif)",
   },
-  header: {
-    display: "flex",
-    alignItems: "baseline",
-    gap: 16,
-    padding: "16px 24px",
-    borderBottom: "1px solid var(--ff-border, #2a2a2e)",
+  sidebar: {
+    borderRight: "1px solid var(--ff-border, #2a2a2e)",
     background: "var(--ff-bg-elevated, #141416)",
+    padding: "20px 14px",
+    display: "flex",
+    flexDirection: "column",
+    gap: 20,
+  },
+  sideBrand: {
+    padding: "0 8px 8px",
+    borderBottom: "1px solid var(--ff-border, #2a2a2e)",
   },
   brand: {
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: 700,
     letterSpacing: "-0.02em",
   },
   company: {
     color: "var(--ff-crimson, #c8102e)",
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: 600,
+    marginTop: 4,
+  },
+  column: {
+    display: "flex",
+    flexDirection: "column",
+    minWidth: 0,
+  },
+  header: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "flex-end",
+    gap: 16,
+    padding: "12px 24px",
+    borderBottom: "1px solid var(--ff-border, #2a2a2e)",
+    minHeight: 52,
+  },
+  tagline: {
+    flex: 1,
+  },
+  headerRight: {
+    display: "flex",
+    gap: 12,
+    alignItems: "center",
   },
   main: {
-    padding: 24,
-    maxWidth: 960,
-    margin: "0 auto",
+    padding: "28px 32px 48px",
+    maxWidth: 920,
+    width: "100%",
   },
   btn: {
     border: "none",
@@ -125,14 +164,16 @@ const styles: Record<string, CSSProperties> = {
     border: "1px solid var(--ff-border, #2a2a2e)",
   },
   panel: {
-    background: "var(--ff-surface, #1a1a1d)",
-    border: "1px solid var(--ff-border, #2a2a2e)",
-    borderRadius: 8,
-    padding: 20,
-    marginBottom: 16,
+    background: "transparent",
+    border: "none",
+    borderRadius: 0,
+    padding: 0,
+    marginBottom: 24,
   },
   panelTitle: {
     margin: "0 0 12px",
-    fontSize: 18,
+    fontSize: 22,
+    fontWeight: 700,
+    letterSpacing: "-0.02em",
   },
 };

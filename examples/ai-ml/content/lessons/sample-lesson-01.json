@@ -1,6 +1,6 @@
 {
   "id": "sample-lesson-01",
-  "moduleId": "module-1",
+  "moduleId": "foundations",
   "order": 1,
   "titleKey": "lesson.sample.title",
   "summaryKey": "lesson.sample.summary",

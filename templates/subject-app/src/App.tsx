@@ -1,5 +1,5 @@
-import { Navigate, Route, Routes, Link } from "react-router-dom";
-import { Shell, Button } from "@forgefront/ui-components";
+import { NavLink, Navigate, Route, Routes, Link, useLocation } from "react-router-dom";
+import { Shell } from "@forgefront/ui-components";
 import { useLearner } from "./state";
 import { OnboardingPage } from "./pages/OnboardingPage";
 import { HomePage } from "./pages/HomePage";
@@ -8,27 +8,68 @@ import { SettingsPage } from "./pages/SettingsPage";
 import { ProgressPage } from "./pages/ProgressPage";
 
 export default function App() {
-  const { snapshot, i18n, ready } = useLearner();
+  const { snapshot, i18n, ready, manifest } = useLearner();
+  const location = useLocation();
   if (!ready) return <div style={{ padding: 24 }}>Loading…</div>;
 
   const brand = i18n.t("app.title");
+  const moduleParam = new URLSearchParams(location.search).get("module");
+
+  const sidebar = snapshot.onboardingComplete ? (
+    <nav className="side-nav" data-testid="ff-side-nav">
+      <NavLink
+        to="/"
+        end
+        data-testid="ff-nav-home"
+        className={() =>
+          location.pathname === "/" && !moduleParam ? "side-link active" : "side-link"
+        }
+      >
+        {i18n.t("nav.home")}
+      </NavLink>
+      {manifest.modules.map((mod) => (
+        <NavLink
+          key={mod.id}
+          to={`/?module=${mod.id}`}
+          data-testid={`ff-nav-module-${mod.id}`}
+          className={() =>
+            location.pathname === "/" && moduleParam === mod.id
+              ? "side-link active"
+              : "side-link"
+          }
+        >
+          {i18n.t(mod.titleKey)}
+        </NavLink>
+      ))}
+      <div className="side-sep" />
+      <NavLink
+        to="/progress"
+        data-testid="ff-nav-progress"
+        className={({ isActive }) => (isActive ? "side-link active" : "side-link")}
+      >
+        {i18n.t("nav.progress")}
+      </NavLink>
+      <NavLink
+        to="/settings"
+        data-testid="ff-nav-settings"
+        className={({ isActive }) => (isActive ? "side-link active" : "side-link")}
+      >
+        {i18n.t("nav.settings")}
+      </NavLink>
+    </nav>
+  ) : (
+    <p className="side-muted">{i18n.t("nav.onboardingHint")}</p>
+  );
 
   return (
     <Shell
       brand={brand}
-      nav={
+      sidebar={sidebar}
+      topRight={
         snapshot.onboardingComplete ? (
-          <nav style={{ marginLeft: "auto", display: "flex", gap: 12 }}>
-            <Link to="/" data-testid="ff-nav-home">
-              {i18n.t("nav.home")}
-            </Link>
-            <Link to="/progress" data-testid="ff-nav-progress">
-              {i18n.t("nav.progress")}
-            </Link>
-            <Link to="/settings" data-testid="ff-nav-settings">
-              {i18n.t("nav.settings")}
-            </Link>
-          </nav>
+          <Link to="/settings" className="top-link">
+            {i18n.t("nav.settings")}
+          </Link>
         ) : undefined
       }
     >
@@ -43,17 +84,6 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       )}
-      <footer
-        style={{ marginTop: 40, color: "var(--ff-text-muted)", fontSize: 12 }}
-        data-testid="ff-footer"
-      >
-        {{COMPANY_NAME}} · category id {{APP_ID}} · v0.1.0
-        <div style={{ marginTop: 8 }}>
-          <Button variant="ghost" testId="ff-placeholder-art" onClick={() => undefined}>
-            {i18n.t("app.placeholderArt")}
-          </Button>
-        </div>
-      </footer>
     </Shell>
   );
 }

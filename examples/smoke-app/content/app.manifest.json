@@ -7,8 +7,43 @@
   "defaultLocale": "en",
   "modules": [
     {
-      "id": "module-1",
-      "titleKey": "module.1.title",
+      "id": "foundations",
+      "titleKey": "module.foundations.title",
+      "lessonIds": ["sample-lesson-01"]
+    },
+    {
+      "id": "data-features",
+      "titleKey": "module.data.title",
+      "lessonIds": ["sample-lesson-01"]
+    },
+    {
+      "id": "model-training",
+      "titleKey": "module.training.title",
+      "lessonIds": ["sample-lesson-01"]
+    },
+    {
+      "id": "evaluation",
+      "titleKey": "module.evaluation.title",
+      "lessonIds": ["sample-lesson-01"]
+    },
+    {
+      "id": "neural-networks",
+      "titleKey": "module.neural.title",
+      "lessonIds": ["sample-lesson-01"]
+    },
+    {
+      "id": "mlops",
+      "titleKey": "module.mlops.title",
+      "lessonIds": ["sample-lesson-01"]
+    },
+    {
+      "id": "ethics",
+      "titleKey": "module.ethics.title",
+      "lessonIds": ["sample-lesson-01"]
+    },
+    {
+      "id": "practice-labs",
+      "titleKey": "module.labs.title",
       "lessonIds": ["sample-lesson-01"]
     }
   ],
