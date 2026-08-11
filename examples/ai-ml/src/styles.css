@@ -44,6 +44,30 @@ a:hover {
   padding-left: 9px;
 }
 
+.side-link.planned {
+  cursor: default;
+  opacity: 0.55;
+  color: var(--ff-text-muted);
+  font-weight: 500;
+}
+
+.side-link.planned:hover {
+  background: transparent;
+  color: var(--ff-text-muted);
+}
+
+.coming-soon {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ff-text-muted);
+}
+
+.tf-focus {
+  outline: 1px solid var(--ff-crimson);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
 .side-sep {
   height: 1px;
   background: var(--ff-border);

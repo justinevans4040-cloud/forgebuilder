@@ -122,6 +122,27 @@ export const TerminalLabManifest = z.object({
 });
 export type TerminalLabManifest = z.infer<typeof TerminalLabManifest>;
 
+export const ModuleStatus = z.enum(["live", "planned"]);
+export type ModuleStatus = z.infer<typeof ModuleStatus>;
+
+export const CurriculumModule = z
+  .object({
+    id: z.string().min(1),
+    titleKey: z.string().min(1),
+    status: ModuleStatus.default("live"),
+    lessonIds: z.array(z.string().min(1)).default([]),
+  })
+  .superRefine((mod, ctx) => {
+    if (mod.status === "live" && mod.lessonIds.length < 1) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: `live module "${mod.id}" must list at least one lessonId`,
+        path: ["lessonIds"],
+      });
+    }
+  });
+export type CurriculumModule = z.infer<typeof CurriculumModule>;
+
 export const AppManifest = z.object({
   appId: z
     .string()
@@ -131,15 +152,7 @@ export const AppManifest = z.object({
   version: z.string().min(1),
   locales: z.array(LocaleCode).min(1),
   defaultLocale: LocaleCode,
-  modules: z
-    .array(
-      z.object({
-        id: z.string().min(1),
-        titleKey: z.string().min(1),
-        lessonIds: z.array(z.string().min(1)).min(1),
-      }),
-    )
-    .min(1),
+  modules: z.array(CurriculumModule).min(1),
   terminalForge: z.object({
     sdkContractVersion: z.string().min(1),
     handoffPreviewOnly: z.boolean().default(true),

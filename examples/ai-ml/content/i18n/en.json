@@ -6,6 +6,8 @@
     "nav.home": "Home",
     "nav.progress": "Progress",
     "nav.settings": "Settings",
+    "nav.labs": "Practice Labs",
+    "nav.comingSoon": "(soon)",
     "nav.onboardingHint": "Finish onboarding to open the curriculum.",
     "onboarding.title": "Welcome",
     "onboarding.body": "Theory before code. Practice in Terminal Forge. Built by ForgeFront Systems.",
@@ -65,16 +67,6 @@
     "progress.state.practiced": "Practiced",
     "progress.state.checked": "Checked",
     "progress.state.mastered": "Mastered",
-    "progress.reflection": "Reflection",
-    "assessment.practice-check-02.title": "Check practice-check-02",
-    "assessment.practice-check-02.q1.prompt": "Prompt TBD",
-    "assessment.practice-check-02.q1.a": "Option A",
-    "assessment.practice-check-02.q1.b": "Option B",
-    "assessment.practice-check-02.q1.explain": "Explanation TBD",
-    "sim.feature-sim-01.title": "Simulation feature-sim-01",
-    "sim.feature-sim-01.desc": "Description TBD",
-    "sim.feature-sim-01.step1": "Step 1",
-    "sim.feature-sim-01.result": "Done",
-    "tf.bias-lab.title": "Terminal lab bias-lab"
+    "progress.reflection": "Reflection"
   }
 }

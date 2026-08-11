@@ -35,4 +35,26 @@ test.describe("ForgeFront subject-app learning loop", () => {
     await page.getByTestId(TestIds.localeEs).click();
     await expect(page.getByTestId(TestIds.navHome)).toContainText("Inicio");
   });
+
+  test("sidebar honesty: Foundations live, planned disabled, Labs focuses TF", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.getByTestId(TestIds.localeEn).click();
+    await page.getByTestId(TestIds.onboardingCta).click();
+
+    const foundations = page.getByTestId(TestIds.navModule("foundations"));
+    await expect(foundations).toBeVisible();
+    await expect(foundations).toHaveAttribute("href", "/?module=foundations");
+
+    const ethics = page.getByTestId(TestIds.navModule("ethics"));
+    await expect(ethics).toBeVisible();
+    await expect(ethics).toHaveAttribute("aria-disabled", "true");
+    await expect(ethics).toContainText(/soon/i);
+    await expect(ethics.locator("xpath=self::a")).toHaveCount(0);
+
+    await page.getByTestId(TestIds.navLabs).click();
+    await expect(page).toHaveURL(/\?focus=tf/);
+    await expect(page.getByTestId(TestIds.homeTf)).toBeVisible();
+  });
 });

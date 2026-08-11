@@ -1,8 +1,0 @@
-{
-  "id": "bias-lab",
-  "scenarioId": "tf-ai-ml-bias-lab",
-  "lessonId": "sample-lesson-01",
-  "titleKey": "tf.bias-lab.title",
-  "mode": "practice",
-  "difficulty": "intro"
-}

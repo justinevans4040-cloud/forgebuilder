@@ -5,6 +5,7 @@ import { zodToJsonSchema } from "zod-to-json-schema";
 import {
   AppManifest,
   AssessmentManifest,
+  CurriculumModule,
   LessonManifest,
   LocalizationBundle,
   SimulationManifest,
@@ -16,6 +17,7 @@ const outDir = path.resolve(root, "../json-schema");
 
 const schemas: Record<string, unknown> = {
   "app-manifest": AppManifest,
+  "curriculum-module": CurriculumModule,
   "lesson-manifest": LessonManifest,
   "assessment-manifest": AssessmentManifest,
   "simulation-manifest": SimulationManifest,

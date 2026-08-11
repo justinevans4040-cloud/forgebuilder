@@ -10,6 +10,8 @@ export const TestIds = {
   navHome: "ff-nav-home",
   navProgress: "ff-nav-progress",
   navSettings: "ff-nav-settings",
+  navLabs: "ff-nav-labs",
+  navModule: (id: string) => `ff-nav-module-${id}`,
   sidebar: "ff-sidebar",
   sideNav: "ff-side-nav",
   homeHero: "ff-home-hero",

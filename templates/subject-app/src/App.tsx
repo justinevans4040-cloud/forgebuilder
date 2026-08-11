@@ -14,6 +14,7 @@ export default function App() {
 
   const brand = i18n.t("app.title");
   const moduleParam = new URLSearchParams(location.search).get("module");
+  const focusParam = new URLSearchParams(location.search).get("focus");
 
   const sidebar = snapshot.onboardingComplete ? (
     <nav className="side-nav" data-testid="ff-side-nav">
@@ -22,25 +23,54 @@ export default function App() {
         end
         data-testid="ff-nav-home"
         className={() =>
-          location.pathname === "/" && !moduleParam ? "side-link active" : "side-link"
+          location.pathname === "/" && !moduleParam && focusParam !== "tf"
+            ? "side-link active"
+            : "side-link"
         }
       >
         {i18n.t("nav.home")}
       </NavLink>
-      {manifest.modules.map((mod) => (
-        <NavLink
-          key={mod.id}
-          to={`/?module=${mod.id}`}
-          data-testid={`ff-nav-module-${mod.id}`}
-          className={() =>
-            location.pathname === "/" && moduleParam === mod.id
-              ? "side-link active"
-              : "side-link"
-          }
-        >
-          {i18n.t(mod.titleKey)}
-        </NavLink>
-      ))}
+
+      {manifest.modules.map((mod) => {
+        if (mod.status === "planned") {
+          return (
+            <span
+              key={mod.id}
+              className="side-link planned"
+              data-testid={`ff-nav-module-${mod.id}`}
+              aria-disabled="true"
+            >
+              {i18n.t(mod.titleKey)}
+              <span className="coming-soon"> {i18n.t("nav.comingSoon")}</span>
+            </span>
+          );
+        }
+        return (
+          <NavLink
+            key={mod.id}
+            to={`/?module=${mod.id}`}
+            data-testid={`ff-nav-module-${mod.id}`}
+            className={() =>
+              location.pathname === "/" && moduleParam === mod.id
+                ? "side-link active"
+                : "side-link"
+            }
+          >
+            {i18n.t(mod.titleKey)}
+          </NavLink>
+        );
+      })}
+
+      <NavLink
+        to="/?focus=tf"
+        data-testid="ff-nav-labs"
+        className={() =>
+          location.pathname === "/" && focusParam === "tf" ? "side-link active" : "side-link"
+        }
+      >
+        {i18n.t("nav.labs")}
+      </NavLink>
+
       <div className="side-sep" />
       <NavLink
         to="/progress"

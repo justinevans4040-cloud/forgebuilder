@@ -6,6 +6,8 @@
     "nav.home": "Inicio",
     "nav.progress": "Progreso",
     "nav.settings": "Ajustes",
+    "nav.labs": "Laboratorios prácticos",
+    "nav.comingSoon": "(pronto)",
     "nav.onboardingHint": "Termina la bienvenida para abrir el currículo.",
     "onboarding.title": "Bienvenida",
     "onboarding.body": "Teoría antes del código. Practica en Terminal Forge. Creado por ForgeFront Systems.",

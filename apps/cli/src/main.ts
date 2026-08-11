@@ -405,6 +405,29 @@ async function cmdValidate(target: string): Promise<void> {
     assertLessonFlow(lesson);
   }
 
+  const liveModules = manifest.modules.filter((m) => m.status === "live");
+  const liveLessonFingerprints = new Map<string, string>();
+  for (const mod of liveModules) {
+    for (const lessonId of mod.lessonIds) {
+      const lessonPath = path.join(lessonsDir, `${lessonId}.json`);
+      try {
+        await access(lessonPath);
+      } catch {
+        throw new Error(`live module "${mod.id}" references missing lesson file: ${lessonId}.json`);
+      }
+    }
+    const fingerprint = [...mod.lessonIds].sort().join("|");
+    if (fingerprint) {
+      const prior = liveLessonFingerprints.get(fingerprint);
+      if (prior) {
+        throw new Error(
+          `curriculum theater: live modules "${prior}" and "${mod.id}" share the same lessonIds (${fingerprint})`,
+        );
+      }
+      liveLessonFingerprints.set(fingerprint, mod.id);
+    }
+  }
+
   for (const sub of ["assessments", "simulations", "terminal-labs"] as const) {
     const dir = path.join(root, "content", sub);
     try {

@@ -1,16 +1,27 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Button } from "@forgefront/ui-components";
 import {
   createLaunchClaims,
   encodeHandoffPreview,
 } from "@forgefront/terminal-forge-sdk";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLearner } from "../state";
 
 export function HomePage() {
   const { i18n, lesson, snapshot, manifest, store, refresh } = useLearner();
+  const location = useLocation();
   const progress = snapshot.lessons[lesson.id];
   const [tfUri, setTfUri] = useState<string | null>(null);
+  const focusTf = new URLSearchParams(location.search).get("focus") === "tf";
+
+  useEffect(() => {
+    if (!focusTf) return;
+    const el = document.querySelector('[data-testid="ff-home-tf"]');
+    el?.scrollIntoView({ behavior: "smooth", block: "start" });
+    el?.classList.add("tf-focus");
+    const t = window.setTimeout(() => el?.classList.remove("tf-focus"), 1600);
+    return () => window.clearTimeout(t);
+  }, [focusTf, location.search]);
 
   const pct =
     progress?.state === "mastered"
@@ -53,7 +64,7 @@ export function HomePage() {
         </Link>
       </section>
 
-      <section className="home-tf" data-testid="ff-home-tf">
+      <section className="home-tf" data-testid="ff-home-tf" id="ff-home-tf">
         <h2 className="section-title">{i18n.t("home.tfTitle")}</h2>
         <p className="block muted">{i18n.t("home.tfBody")}</p>
         <div className="tf-actions">

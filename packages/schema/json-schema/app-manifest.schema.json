@@ -47,19 +47,26 @@
                 "type": "string",
                 "minLength": 1
               },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "live",
+                  "planned"
+                ],
+                "default": "live"
+              },
               "lessonIds": {
                 "type": "array",
                 "items": {
                   "type": "string",
                   "minLength": 1
                 },
-                "minItems": 1
+                "default": []
               }
             },
             "required": [
               "id",
-              "titleKey",
-              "lessonIds"
+              "titleKey"
             ],
             "additionalProperties": false
           },
