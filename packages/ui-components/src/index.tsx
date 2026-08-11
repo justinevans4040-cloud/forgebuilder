@@ -10,13 +10,19 @@ export function Shell({
   children: ReactNode;
 }) {
   return (
-    <div style={styles.app}>
-      <header style={styles.header}>
-        <div style={styles.brand}>{brand}</div>
-        <div style={styles.company}>ForgeFront Systems</div>
+    <div style={styles.app} data-testid="ff-shell">
+      <header style={styles.header} data-testid="ff-header">
+        <div style={styles.brand} data-testid="ff-brand">
+          {brand}
+        </div>
+        <div style={styles.company} data-testid="ff-company">
+          ForgeFront Systems
+        </div>
         {nav}
       </header>
-      <main style={styles.main}>{children}</main>
+      <main style={styles.main} data-testid="ff-main">
+        {children}
+      </main>
     </div>
   );
 }
@@ -27,18 +33,21 @@ export function Button({
   variant = "primary",
   disabled,
   type = "button",
+  testId,
 }: {
   children: ReactNode;
   onClick?: () => void;
   variant?: "primary" | "ghost";
   disabled?: boolean;
   type?: "button" | "submit";
+  testId?: string;
 }) {
   return (
     <button
       type={type}
       disabled={disabled}
       onClick={onClick}
+      data-testid={testId}
       style={{
         ...styles.btn,
         ...(variant === "ghost" ? styles.btnGhost : styles.btnPrimary),
@@ -50,10 +59,20 @@ export function Button({
   );
 }
 
-export function Panel({ title, children }: { title: string; children: ReactNode }) {
+export function Panel({
+  title,
+  children,
+  testId,
+}: {
+  title: string;
+  children: ReactNode;
+  testId?: string;
+}) {
   return (
-    <section style={styles.panel}>
-      <h2 style={styles.panelTitle}>{title}</h2>
+    <section style={styles.panel} data-testid={testId ?? "ff-panel"}>
+      <h2 style={styles.panelTitle} data-testid="ff-panel-title">
+        {title}
+      </h2>
       <div>{children}</div>
     </section>
   );

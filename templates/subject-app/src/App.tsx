@@ -17,11 +17,19 @@ export default function App() {
     <Shell
       brand={brand}
       nav={
-        <nav style={{ marginLeft: "auto", display: "flex", gap: 12 }}>
-          <Link to="/">{i18n.t("nav.home")}</Link>
-          <Link to="/progress">{i18n.t("nav.progress")}</Link>
-          <Link to="/settings">{i18n.t("nav.settings")}</Link>
-        </nav>
+        snapshot.onboardingComplete ? (
+          <nav style={{ marginLeft: "auto", display: "flex", gap: 12 }}>
+            <Link to="/" data-testid="ff-nav-home">
+              {i18n.t("nav.home")}
+            </Link>
+            <Link to="/progress" data-testid="ff-nav-progress">
+              {i18n.t("nav.progress")}
+            </Link>
+            <Link to="/settings" data-testid="ff-nav-settings">
+              {i18n.t("nav.settings")}
+            </Link>
+          </nav>
+        ) : undefined
       }
     >
       {!snapshot.onboardingComplete ? (
@@ -35,10 +43,13 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       )}
-      <footer style={{ marginTop: 40, color: "var(--ff-text-muted)", fontSize: 12 }}>
+      <footer
+        style={{ marginTop: 40, color: "var(--ff-text-muted)", fontSize: 12 }}
+        data-testid="ff-footer"
+      >
         {{COMPANY_NAME}} · category id {{APP_ID}} · v0.1.0
         <div style={{ marginTop: 8 }}>
-          <Button variant="ghost" onClick={() => undefined}>
+          <Button variant="ghost" testId="ff-placeholder-art" onClick={() => undefined}>
             {i18n.t("app.placeholderArt")}
           </Button>
         </div>

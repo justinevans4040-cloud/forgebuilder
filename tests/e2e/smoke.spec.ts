@@ -1,19 +1,38 @@
-import { test, expect } from "@playwright/test";
+import {
+  test,
+  expect,
+  TestIds,
+  completeOnboardingSpanish,
+  walkLearningLoop,
+  assertProgressPersisted,
+} from "./helpers";
 
 /**
- * Smoke outline for generated apps. Run from examples/ai-ml after `npm run dev`:
- *   npx playwright test ../../tests/e2e/smoke.spec.ts
- * Requires Playwright installed in the example or root.
+ * Golden-path smoke for ForgeBuilder subject apps.
+ * This is the contract every future generated app must still pass.
  */
-test.describe.configure({ mode: "serial" });
+test.describe("ForgeFront subject-app learning loop", () => {
+  test("onboarding → Spanish → lesson → check → TF preview → progress persists", async ({
+    page,
+  }) => {
+    await completeOnboardingSpanish(page);
 
-test.skip(!process.env.FORGE_E2E, "Set FORGE_E2E=1 and start Vite on :5173");
+    const handoff = await walkLearningLoop(page);
+    expect(handoff).toMatch(/^forge-tf-preview:\/\//);
 
-test("onboarding → Spanish → lesson → check → TF preview → progress", async ({ page }) => {
-  await page.goto("http://127.0.0.1:5173/");
-  await expect(page.getByText("ForgeFront Systems")).toBeVisible();
-  await page.getByRole("button", { name: "Español" }).click();
-  await page.getByRole("button", { name: /Empezar|Start/ }).click();
-  await page.getByRole("link", { name: /Abrir|Open/ }).click();
-  await page.getByRole("button", { name: /Continuar|Continue/ }).click();
+    await assertProgressPersisted(page);
+
+    // Company name must never drift in chrome
+    await expect(page.getByTestId(TestIds.company)).toHaveText("ForgeFront Systems");
+  });
+
+  test("settings can switch language after onboarding", async ({ page }) => {
+    await page.goto("/");
+    await page.getByTestId(TestIds.localeEn).click();
+    await page.getByTestId(TestIds.onboardingCta).click();
+    await page.getByTestId(TestIds.navSettings).click();
+    await expect(page.getByTestId(TestIds.settings)).toBeVisible();
+    await page.getByTestId(TestIds.localeEs).click();
+    await expect(page.getByTestId(TestIds.navHome)).toContainText("Inicio");
+  });
 });

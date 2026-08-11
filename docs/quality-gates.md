@@ -12,4 +12,4 @@ Required before claiming a vertical slice works:
 8. Company name exactly `ForgeFront Systems` everywhere
 9. No edits to Python Pal, SpeakEasy, or Terminal Forge repos
 
-Playwright smoke (optional when browser deps installed): `tests/e2e` — onboarding, Spanish toggle, lesson, check, TF preview, progress persist.
+Playwright smoke (required for `check:full`): `npm run smoketest` — onboarding, Spanish, full lesson loop, check, TF preview, progress persist + reload. See `docs/playwright.md`.

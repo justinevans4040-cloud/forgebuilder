@@ -12,15 +12,20 @@
     "build": "npm run build -w @forgefront/schema && npm run build -w @forgefront/design-tokens && npm run build -w @forgefront/localization && npm run build -w @forgefront/learner-state && npm run build -w @forgefront/terminal-forge-sdk && npm run build -w @forgefront/store-packaging && npm run build -w @forgefront/lesson-engine && npm run build -w @forgefront/ui-components && npm run build -w @forgefront/test-utils && npm run build -w @forgefront/cli",
     "test": "vitest run",
     "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "smoketest": "playwright test",
+    "smoketest:ui": "playwright test --ui",
     "lint": "tsc -p tsconfig.json --noEmit",
     "doctor": "node apps/cli/dist/bin.js doctor",
     "forge": "node apps/cli/dist/bin.js",
-    "check": "npm run build && npm run lint && npm run test:unit && npm run forge -- validate examples/ai-ml"
+    "check": "npm run build && npm run lint && npm run test:unit && npm run forge -- validate examples/ai-ml",
+    "check:full": "npm run check && npm run smoketest"
   },
   "engines": {
     "node": ">=20"
   },
   "devDependencies": {
+    "@playwright/test": "^1.51.0",
     "@types/node": "^22.13.10",
     "typescript": "^5.8.2",
     "vitest": "^3.0.8"

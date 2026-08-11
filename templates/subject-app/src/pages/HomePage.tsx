@@ -5,7 +5,7 @@ import { useLearner } from "../state";
 export function HomePage() {
   const { i18n, lesson, manifest } = useLearner();
   return (
-    <div>
+    <div data-testid="ff-home">
       <Panel title={i18n.t("home.welcome")}>
         <p className="block">{i18n.t("home.blurb")}</p>
         <p className="block">
@@ -14,7 +14,9 @@ export function HomePage() {
       </Panel>
       <Panel title={i18n.t(lesson.titleKey)}>
         <p className="block">{i18n.t(lesson.summaryKey)}</p>
-        <Link to={`/lesson/${lesson.id}`}>{i18n.t("home.openLesson")}</Link>
+        <Link to={`/lesson/${lesson.id}`} data-testid="ff-open-lesson">
+          {i18n.t("home.openLesson")}
+        </Link>
       </Panel>
     </div>
   );

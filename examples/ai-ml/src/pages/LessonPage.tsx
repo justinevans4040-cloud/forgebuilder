@@ -45,7 +45,9 @@ export function LessonPage() {
   const sim = useMemo(() => simulation, [simulation]);
 
   return (
-    <Panel title={i18n.t(block.titleKey)}>
+    <Panel title={i18n.t(block.titleKey)} testId="ff-lesson">
+      <div data-testid={`ff-lesson-block-${block.type}`} />
+
       {block.type === "theory" ||
       block.type === "mental_model" ||
       block.type === "example" ? (
@@ -60,6 +62,7 @@ export function LessonPage() {
           </p>
           {simStep < sim.steps.length ? (
             <Button
+              testId="ff-lesson-sim-next"
               onClick={() => {
                 setSimStep((s) => s + 1);
               }}
@@ -83,6 +86,7 @@ export function LessonPage() {
                     key={c.id}
                     type="button"
                     className="choice"
+                    data-testid={`ff-choice-${item.id}-${c.id}`}
                     onClick={() => setAnswers((a) => ({ ...a, [item.id]: c.id }))}
                   >
                     {i18n.t(c.labelKey)}
@@ -93,6 +97,7 @@ export function LessonPage() {
             </div>
           ))}
           <Button
+            testId="ff-lesson-submit-check"
             onClick={() => {
               const result = scoreAssessment(assessment, answers);
               setCheckResult(
@@ -105,29 +110,43 @@ export function LessonPage() {
           >
             {i18n.t("lesson.submitCheck")}
           </Button>
-          {checkResult ? <p className="block">{checkResult}</p> : null}
+          {checkResult ? (
+            <p className="block" data-testid="ff-lesson-check-result">
+              {checkResult}
+            </p>
+          ) : null}
         </div>
       ) : null}
 
       {block.type === "terminal_forge" ? (
         <div>
           <p className="block">{i18n.t("lesson.tfPreviewNote")}</p>
-          <Button
-            onClick={() => {
-              const claims = createLaunchClaims({
-                appId: manifest.appId,
-                lessonId: lesson.id,
-                scenarioId: terminalLab.scenarioId,
-                mode: terminalLab.mode,
-                locale: snapshot.locale,
-              });
-              setHandoff(encodeHandoffPreview(claims));
-              advance();
-            }}
-          >
-            {i18n.t("lesson.tfPreviewCta")}
-          </Button>
-          {handoff ? <pre className="preview-box">{handoff}</pre> : null}
+          {!handoff ? (
+            <Button
+              testId="ff-lesson-tf-preview-cta"
+              onClick={() => {
+                const claims = createLaunchClaims({
+                  appId: manifest.appId,
+                  lessonId: lesson.id,
+                  scenarioId: terminalLab.scenarioId,
+                  mode: terminalLab.mode,
+                  locale: snapshot.locale,
+                });
+                setHandoff(encodeHandoffPreview(claims));
+              }}
+            >
+              {i18n.t("lesson.tfPreviewCta")}
+            </Button>
+          ) : (
+            <>
+              <pre className="preview-box" data-testid="ff-lesson-tf-preview-uri">
+                {handoff}
+              </pre>
+              <Button testId="ff-lesson-continue" onClick={() => advance()}>
+                {i18n.t("lesson.continue")}
+              </Button>
+            </>
+          )}
         </div>
       ) : null}
 
@@ -135,17 +154,23 @@ export function LessonPage() {
         <div>
           <p className="block">{i18n.t(block.promptKey)}</p>
           <textarea
+            data-testid="ff-lesson-reflection"
             value={reflection}
             onChange={(e) => setReflection(e.target.value)}
             rows={4}
-            style={{ width: "100%", background: "#000", color: "#fff", border: "1px solid #2a2a2e" }}
+            style={{
+              width: "100%",
+              background: "#000",
+              color: "#fff",
+              border: "1px solid #2a2a2e",
+            }}
           />
         </div>
       ) : null}
 
       {block.type !== "check" && block.type !== "terminal_forge" ? (
         <div style={{ marginTop: 16 }}>
-          <Button onClick={() => advance()}>
+          <Button testId="ff-lesson-continue" onClick={() => advance()}>
             {atEnd ? i18n.t("lesson.finish") : i18n.t("lesson.continue")}
           </Button>
         </div>

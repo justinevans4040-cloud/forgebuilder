@@ -7,6 +7,8 @@ npm install
 npm run build
 npx forge new ai-ml
 npm run check
+npx playwright install chromium
+npm run smoketest
 ```
 
 Company name is exactly **ForgeFront Systems**. Category ids (e.g. `ai-ml`) are not commercial product names.
