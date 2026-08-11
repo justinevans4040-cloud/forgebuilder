@@ -1,5 +1,13 @@
-import { describe, expect, it } from "vitest";
-import { LearnerStateStore, MemoryStorage } from "./index.js";
+import { describe, expect, it, beforeEach } from "vitest";
+import "fake-indexeddb/auto";
+import {
+  AsyncLearnerStateStore,
+  HybridBrowserStorage,
+  IndexedDbStorage,
+  LearnerStateStore,
+  MemoryStorage,
+  storageKey,
+} from "./index.js";
 
 describe("LearnerStateStore", () => {
   it("persists progress and never regresses state", () => {
@@ -17,5 +25,52 @@ describe("LearnerStateStore", () => {
     });
     const snap = store.load();
     expect(snap.lessons.l1?.state).toBe("checked");
+  });
+});
+
+describe("IndexedDbStorage", () => {
+  beforeEach(async () => {
+    await new Promise<void>((resolve, reject) => {
+      const req = indexedDB.deleteDatabase("forgefront-learner");
+      req.onsuccess = () => resolve();
+      req.onerror = () => reject(req.error);
+      req.onblocked = () => resolve();
+    });
+  });
+
+  it("round-trips async learner snapshots", async () => {
+    const idb = new IndexedDbStorage();
+    const store = new AsyncLearnerStateStore("ai-ml", idb);
+    await store.save({
+      appId: "ai-ml",
+      locale: "es",
+      onboardingComplete: true,
+      lessons: {
+        l1: { lessonId: "l1", state: "mastered", updatedAt: 1 },
+      },
+      version: 1,
+    });
+    const loaded = await store.load();
+    expect(loaded.locale).toBe("es");
+    expect(loaded.lessons.l1?.state).toBe("mastered");
+  });
+
+  it("hybrid setItem mirrors into IndexedDB", async () => {
+    const key = storageKey("ai-ml");
+    const hybrid = new HybridBrowserStorage();
+    hybrid.setItem(
+      key,
+      JSON.stringify({
+        appId: "ai-ml",
+        locale: "en",
+        onboardingComplete: true,
+        lessons: {},
+        version: 1,
+      }),
+    );
+    await hybrid.flush();
+    const idb = new IndexedDbStorage();
+    const raw = await idb.getItem(key);
+    expect(raw).toContain("onboardingComplete");
   });
 });

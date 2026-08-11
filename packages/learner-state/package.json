@@ -6,12 +6,20 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
   },
-  "scripts": { "build": "tsc -p tsconfig.json" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
   "dependencies": {
     "@forgefront/schema": "0.1.0",
     "zod": "^3.24.2"
   },
-  "devDependencies": { "typescript": "^5.8.2" }
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.5",
+    "typescript": "^5.8.2"
+  }
 }

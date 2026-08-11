@@ -1,6 +1,8 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import {
+  HybridBrowserStorage,
   LearnerStateStore,
+  storageKey,
   type LearnerSnapshot,
 } from "@forgefront/learner-state";
 import { I18n } from "@forgefront/localization";
@@ -31,29 +33,32 @@ type Ctx = {
 
 const LearnerCtx = createContext<Ctx | null>(null);
 
-function browserStorage() {
-  return {
-    getItem: (k: string) => localStorage.getItem(k),
-    setItem: (k: string, v: string) => localStorage.setItem(k, v),
-    removeItem: (k: string) => localStorage.removeItem(k),
-  };
-}
-
 export function LearnerProvider({ children }: { children: ReactNode }) {
-  const store = useMemo(() => new LearnerStateStore(APP_ID, browserStorage()), []);
+  const hybrid = useMemo(() => new HybridBrowserStorage(), []);
+  const store = useMemo(() => new LearnerStateStore(APP_ID, hybrid), [hybrid]);
   const [snapshot, setSnapshot] = useState<LearnerSnapshot>(() => store.load());
   const [ready, setReady] = useState(false);
 
   const i18n = useMemo(
     () => new I18n([en, es] as never, snapshot.locale),
-    // re-create when locale changes
     [snapshot.locale],
   );
 
   useEffect(() => {
-    i18n.setLocale(snapshot.locale);
-    setReady(true);
-  }, [i18n, snapshot.locale]);
+    let cancelled = false;
+    void (async () => {
+      const key = storageKey(APP_ID);
+      await hybrid.migrateFromLocalStorageIfNeeded([key]);
+      await hybrid.hydrateKeyFromIndexedDb(key);
+      if (cancelled) return;
+      setSnapshot(store.load());
+      i18n.setLocale(store.load().locale);
+      setReady(true);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [hybrid, store, i18n]);
 
   const value: Ctx = {
     ready,

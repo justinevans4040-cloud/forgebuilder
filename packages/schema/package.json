@@ -9,15 +9,20 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
-    }
+    },
+    "./json-schema/*": "./json-schema/*"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json"
+    "build": "tsc -p tsconfig.json",
+    "generate": "tsx scripts/generate-json-schema.ts",
+    "check": "npm run generate && npm run build"
   },
   "dependencies": {
     "zod": "^3.24.2"
   },
   "devDependencies": {
-    "typescript": "^5.8.2"
+    "tsx": "^4.23.12",
+    "typescript": "^5.8.2",
+    "zod-to-json-schema": "^3.25.2"
   }
 }

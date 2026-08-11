@@ -65,6 +65,16 @@
     "progress.state.practiced": "Practicado",
     "progress.state.checked": "Comprobado",
     "progress.state.mastered": "Dominado",
-    "progress.reflection": "Reflexión"
+    "progress.reflection": "Reflexión",
+    "assessment.practice-check-02.title": "Comprobación practice-check-02",
+    "assessment.practice-check-02.q1.prompt": "Pregunta pendiente",
+    "assessment.practice-check-02.q1.a": "Opción A",
+    "assessment.practice-check-02.q1.b": "Opción B",
+    "assessment.practice-check-02.q1.explain": "Explicación pendiente",
+    "sim.feature-sim-01.title": "Simulación feature-sim-01",
+    "sim.feature-sim-01.desc": "Descripción pendiente",
+    "sim.feature-sim-01.step1": "Paso 1",
+    "sim.feature-sim-01.result": "Listo",
+    "tf.bias-lab.title": "Lab Terminal bias-lab"
   }
 }

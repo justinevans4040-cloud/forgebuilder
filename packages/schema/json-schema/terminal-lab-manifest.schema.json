@@ -1,0 +1,51 @@
+{
+  "$ref": "#/definitions/terminal-lab-manifest",
+  "definitions": {
+    "terminal-lab-manifest": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scenarioId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lessonId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "titleKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "practice",
+            "test"
+          ]
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": [
+            "intro",
+            "core",
+            "challenge"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "scenarioId",
+        "lessonId",
+        "titleKey",
+        "mode",
+        "difficulty"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

@@ -1,0 +1,125 @@
+{
+  "$ref": "#/definitions/app-manifest",
+  "definitions": {
+    "app-manifest": {
+      "type": "object",
+      "properties": {
+        "appId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "displayNameKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "companyName": {
+          "type": "string",
+          "const": "ForgeFront Systems"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locales": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "en",
+              "es"
+            ]
+          },
+          "minItems": 1
+        },
+        "defaultLocale": {
+          "$ref": "#/definitions/app-manifest/properties/locales/items"
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "titleKey": {
+                "type": "string",
+                "minLength": 1
+              },
+              "lessonIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "id",
+              "titleKey",
+              "lessonIds"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "terminalForge": {
+          "type": "object",
+          "properties": {
+            "sdkContractVersion": {
+              "type": "string",
+              "minLength": 1
+            },
+            "handoffPreviewOnly": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          "required": [
+            "sdkContractVersion"
+          ],
+          "additionalProperties": false
+        },
+        "packaging": {
+          "type": "object",
+          "properties": {
+            "packageIdentityName": {
+              "type": "string",
+              "minLength": 1
+            },
+            "publisherDisplayName": {
+              "$ref": "#/definitions/app-manifest/properties/companyName"
+            },
+            "blockedUntilResolved": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": []
+            }
+          },
+          "required": [
+            "packageIdentityName",
+            "publisherDisplayName"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "appId",
+        "displayNameKey",
+        "companyName",
+        "version",
+        "locales",
+        "defaultLocale",
+        "modules",
+        "terminalForge",
+        "packaging"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

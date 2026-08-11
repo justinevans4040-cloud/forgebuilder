@@ -25,6 +25,12 @@ export interface StorageAdapter {
   removeItem(key: string): void;
 }
 
+export interface AsyncStorageAdapter {
+  getItem(key: string): Promise<string | null>;
+  setItem(key: string, value: string): Promise<void>;
+  removeItem(key: string): Promise<void>;
+}
+
 export class MemoryStorage implements StorageAdapter {
   private data = new Map<string, string>();
   getItem(key: string): string | null {
@@ -38,7 +44,151 @@ export class MemoryStorage implements StorageAdapter {
   }
 }
 
-function storageKey(appId: string): string {
+const IDB_NAME = "forgefront-learner";
+const IDB_STORE = "kv";
+const IDB_VERSION = 1;
+
+function openDb(): Promise<IDBDatabase> {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(IDB_NAME, IDB_VERSION);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(IDB_STORE)) {
+        db.createObjectStore(IDB_STORE);
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error ?? new Error("indexedDB open failed"));
+  });
+}
+
+/** Durable async store — preferred long-term learner persistence. */
+export class IndexedDbStorage implements AsyncStorageAdapter {
+  async getItem(key: string): Promise<string | null> {
+    const db = await openDb();
+    try {
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, "readonly");
+        const req = tx.objectStore(IDB_STORE).get(key);
+        req.onsuccess = () => {
+          const v = req.result;
+          resolve(typeof v === "string" ? v : v == null ? null : String(v));
+        };
+        req.onerror = () => reject(req.error ?? new Error("idb get failed"));
+      });
+    } finally {
+      db.close();
+    }
+  }
+
+  async setItem(key: string, value: string): Promise<void> {
+    const db = await openDb();
+    try {
+      await new Promise<void>((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        const req = tx.objectStore(IDB_STORE).put(value, key);
+        req.onerror = () => reject(req.error ?? new Error("idb put failed"));
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error ?? new Error("idb put tx failed"));
+        tx.onabort = () => reject(tx.error ?? new Error("idb put aborted"));
+      });
+    } finally {
+      db.close();
+    }
+  }
+
+  async removeItem(key: string): Promise<void> {
+    const db = await openDb();
+    try {
+      await new Promise<void>((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        const req = tx.objectStore(IDB_STORE).delete(key);
+        req.onerror = () => reject(req.error ?? new Error("idb delete failed"));
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error ?? new Error("idb delete tx failed"));
+        tx.onabort = () => reject(tx.error ?? new Error("idb delete aborted"));
+      });
+    } finally {
+      db.close();
+    }
+  }
+}
+
+/**
+ * Sync adapter for React/tests: localStorage write-through + IndexedDB mirror.
+ * Migrates localStorage → IDB once when IDB is empty.
+ */
+export class HybridBrowserStorage implements StorageAdapter {
+  private idb = new IndexedDbStorage();
+  private migrated = false;
+  private mirrorChain: Promise<void> = Promise.resolve();
+
+  constructor(private readonly memoryFallback = new MemoryStorage()) {}
+
+  private ls(): Storage | null {
+    try {
+      if (typeof localStorage === "undefined") return null;
+      return localStorage;
+    } catch {
+      return null;
+    }
+  }
+
+  private enqueueMirror(op: () => Promise<void>): void {
+    this.mirrorChain = this.mirrorChain.then(op).catch(() => {
+      /* mirror best-effort */
+    });
+  }
+
+  /** Await pending IndexedDB mirrors (tests / shutdown). */
+  async flush(): Promise<void> {
+    await this.mirrorChain;
+  }
+
+  getItem(key: string): string | null {
+    const ls = this.ls();
+    if (ls) return ls.getItem(key);
+    return this.memoryFallback.getItem(key);
+  }
+
+  setItem(key: string, value: string): void {
+    const ls = this.ls();
+    if (ls) ls.setItem(key, value);
+    else this.memoryFallback.setItem(key, value);
+    this.enqueueMirror(() => this.idb.setItem(key, value));
+  }
+
+  removeItem(key: string): void {
+    const ls = this.ls();
+    if (ls) ls.removeItem(key);
+    else this.memoryFallback.removeItem(key);
+    this.enqueueMirror(() => this.idb.removeItem(key));
+  }
+
+  /** Call once at app boot before relying on durability. */
+  async migrateFromLocalStorageIfNeeded(keys: string[]): Promise<void> {
+    if (this.migrated) return;
+    this.migrated = true;
+    for (const key of keys) {
+      const existing = await this.idb.getItem(key);
+      if (existing != null) continue;
+      const fromLs = this.getItem(key);
+      if (fromLs != null) await this.idb.setItem(key, fromLs);
+    }
+  }
+
+  async hydrateKeyFromIndexedDb(key: string): Promise<string | null> {
+    await this.flush();
+    const fromIdb = await this.idb.getItem(key);
+    if (fromIdb == null) return this.getItem(key);
+    const ls = this.ls();
+    if (ls) ls.setItem(key, fromIdb);
+    else this.memoryFallback.setItem(key, fromIdb);
+    return fromIdb;
+  }
+}
+
+export function storageKey(appId: string): string {
   return `forgefront:learner:${appId}`;
 }
 
@@ -102,6 +252,28 @@ export class LearnerStateStore {
     };
     this.save(snap);
     return snap;
+  }
+}
+
+export class AsyncLearnerStateStore {
+  constructor(
+    private appId: string,
+    private storage: AsyncStorageAdapter,
+  ) {}
+
+  async load(): Promise<LearnerSnapshot> {
+    const raw = await this.storage.getItem(storageKey(this.appId));
+    if (!raw) return createEmptySnapshot(this.appId);
+    try {
+      return LearnerSnapshot.parse(JSON.parse(raw));
+    } catch {
+      return createEmptySnapshot(this.appId);
+    }
+  }
+
+  async save(snapshot: LearnerSnapshot): Promise<void> {
+    const parsed = LearnerSnapshot.parse(snapshot);
+    await this.storage.setItem(storageKey(this.appId), JSON.stringify(parsed));
   }
 }
 

@@ -1,0 +1,25 @@
+{
+  "id": "practice-check-02",
+  "lessonId": "sample-lesson-01",
+  "titleKey": "assessment.practice-check-02.title",
+  "passThreshold": 0.7,
+  "items": [
+    {
+      "id": "q1",
+      "promptKey": "assessment.practice-check-02.q1.prompt",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "assessment.practice-check-02.q1.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "assessment.practice-check-02.q1.b",
+          "correct": true
+        }
+      ],
+      "explanationKey": "assessment.practice-check-02.q1.explain"
+    }
+  ]
+}

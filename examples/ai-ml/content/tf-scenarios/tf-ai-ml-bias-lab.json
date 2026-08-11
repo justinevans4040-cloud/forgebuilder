@@ -1,0 +1,10 @@
+{
+  "scenarioId": "tf-ai-ml-bias-lab",
+  "title": "bias-lab lab",
+  "mode": "practice",
+  "difficulty": "intro",
+  "objectives": [
+    "Complete the practice scenario"
+  ],
+  "estimatedMinutes": 15
+}

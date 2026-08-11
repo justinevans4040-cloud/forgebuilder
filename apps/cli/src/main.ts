@@ -65,7 +65,7 @@ function helpText(): string {
 
 Usage:
   forge new <app-id>          Scaffold a subject app (category id)
-  forge add <kind> <id>       Add lesson|assessment|simulation|terminal-lab
+  forge add <kind> <id>       Add lesson|assessment|simulation|terminal-lab (+ i18n stubs)
   forge validate [path]       Validate manifests + bilingual parity
   forge doctor                Environment + company-name checks
   forge dev | test | build | build windows
@@ -156,40 +156,220 @@ function titleCase(appId: string): string {
 
 async function cmdAdd(args: string[]): Promise<void> {
   const [kind, id] = args;
-  if (!kind || !id) throw new Error("Usage: forge add <lesson|assessment|simulation|terminal-lab> <id>");
+  if (!kind || !id) {
+    throw new Error("Usage: forge add <lesson|assessment|simulation|terminal-lab> <id>");
+  }
+  if (!/^[a-z][a-z0-9-]*$/.test(id)) {
+    throw new Error("id must be lowercase kebab-case");
+  }
+
   const cwd = process.cwd();
   const contentDir = path.join(cwd, "content");
-  await mkdir(contentDir, { recursive: true });
+  const appId = await readAppId(cwd);
+
   switch (kind) {
-    case "lesson":
+    case "lesson": {
+      await mkdir(path.join(contentDir, "lessons"), { recursive: true });
+      const lessonPath = path.join(contentDir, "lessons", `${id}.json`);
+      await assertNewFile(lessonPath);
       await writeFile(
-        path.join(contentDir, `lessons/${id}.json`),
-        JSON.stringify(
+        lessonPath,
+        `${JSON.stringify(
           {
             id,
-            moduleId: "module-1",
+            moduleId: "foundations",
             order: 99,
             titleKey: `lesson.${id}.title`,
             summaryKey: `lesson.${id}.summary`,
             estimatedMinutes: 15,
             blocks: [
-              { type: "theory", id: `${id}-theory`, titleKey: `lesson.${id}.theory.title`, bodyKey: `lesson.${id}.theory.body` },
-              { type: "reflection", id: `${id}-reflect`, titleKey: `lesson.${id}.reflect.title`, promptKey: `lesson.${id}.reflect.prompt` },
+              {
+                type: "theory",
+                id: `${id}-theory`,
+                titleKey: `lesson.${id}.theory.title`,
+                bodyKey: `lesson.${id}.theory.body`,
+              },
+              {
+                type: "reflection",
+                id: `${id}-reflect`,
+                titleKey: `lesson.${id}.reflect.title`,
+                promptKey: `lesson.${id}.reflect.prompt`,
+              },
             ],
           },
           null,
           2,
-        ) + "\n",
+        )}\n`,
       );
-      console.log(`Added lesson stub content/lessons/${id}.json — add EN/ES keys before validate`);
+      await upsertI18nKeys(cwd, {
+        [`lesson.${id}.title`]: [`Lesson ${id}`, `Lección ${id}`],
+        [`lesson.${id}.summary`]: ["Summary TBD", "Resumen pendiente"],
+        [`lesson.${id}.theory.title`]: ["Theory", "Teoría"],
+        [`lesson.${id}.theory.body`]: ["Body TBD", "Cuerpo pendiente"],
+        [`lesson.${id}.reflect.title`]: ["Reflection", "Reflexión"],
+        [`lesson.${id}.reflect.prompt`]: ["What changed?", "¿Qué cambió?"],
+      });
+      console.log(`Added lesson ${lessonPath}`);
       break;
-    case "assessment":
-    case "simulation":
-    case "terminal-lab":
-      console.log(`Stub: create content/${kind}s/${id}.json manually or extend CLI`);
+    }
+    case "assessment": {
+      await mkdir(path.join(contentDir, "assessments"), { recursive: true });
+      const file = path.join(contentDir, "assessments", `${id}.json`);
+      await assertNewFile(file);
+      await writeFile(
+        file,
+        `${JSON.stringify(
+          {
+            id,
+            lessonId: "sample-lesson-01",
+            titleKey: `assessment.${id}.title`,
+            passThreshold: 0.7,
+            items: [
+              {
+                id: "q1",
+                promptKey: `assessment.${id}.q1.prompt`,
+                choices: [
+                  { id: "a", labelKey: `assessment.${id}.q1.a`, correct: false },
+                  { id: "b", labelKey: `assessment.${id}.q1.b`, correct: true },
+                ],
+                explanationKey: `assessment.${id}.q1.explain`,
+              },
+            ],
+          },
+          null,
+          2,
+        )}\n`,
+      );
+      await upsertI18nKeys(cwd, {
+        [`assessment.${id}.title`]: [`Check ${id}`, `Comprobación ${id}`],
+        [`assessment.${id}.q1.prompt`]: ["Prompt TBD", "Pregunta pendiente"],
+        [`assessment.${id}.q1.a`]: ["Option A", "Opción A"],
+        [`assessment.${id}.q1.b`]: ["Option B", "Opción B"],
+        [`assessment.${id}.q1.explain`]: ["Explanation TBD", "Explicación pendiente"],
+      });
+      console.log(`Added assessment ${file}`);
       break;
+    }
+    case "simulation": {
+      await mkdir(path.join(contentDir, "simulations"), { recursive: true });
+      const file = path.join(contentDir, "simulations", `${id}.json`);
+      await assertNewFile(file);
+      await writeFile(
+        file,
+        `${JSON.stringify(
+          {
+            id,
+            lessonId: "sample-lesson-01",
+            titleKey: `sim.${id}.title`,
+            descriptionKey: `sim.${id}.desc`,
+            steps: [
+              {
+                id: "step-1",
+                labelKey: `sim.${id}.step1`,
+                resultKey: `sim.${id}.result`,
+              },
+            ],
+          },
+          null,
+          2,
+        )}\n`,
+      );
+      await upsertI18nKeys(cwd, {
+        [`sim.${id}.title`]: [`Simulation ${id}`, `Simulación ${id}`],
+        [`sim.${id}.desc`]: ["Description TBD", "Descripción pendiente"],
+        [`sim.${id}.step1`]: ["Step 1", "Paso 1"],
+        [`sim.${id}.result`]: ["Done", "Listo"],
+      });
+      console.log(`Added simulation ${file}`);
+      break;
+    }
+    case "terminal-lab": {
+      const scenarioId = `tf-${appId}-${id}`;
+      await mkdir(path.join(contentDir, "terminal-labs"), { recursive: true });
+      await mkdir(path.join(contentDir, "tf-scenarios"), { recursive: true });
+      const labFile = path.join(contentDir, "terminal-labs", `${id}.json`);
+      const tfFile = path.join(contentDir, "tf-scenarios", `${scenarioId}.json`);
+      await assertNewFile(labFile);
+      await assertNewFile(tfFile);
+      await writeFile(
+        labFile,
+        `${JSON.stringify(
+          {
+            id,
+            scenarioId,
+            lessonId: "sample-lesson-01",
+            titleKey: `tf.${id}.title`,
+            mode: "practice",
+            difficulty: "intro",
+          },
+          null,
+          2,
+        )}\n`,
+      );
+      await writeFile(
+        tfFile,
+        `${JSON.stringify(
+          {
+            scenarioId,
+            title: `${id} lab`,
+            mode: "practice",
+            difficulty: "intro",
+            objectives: ["Complete the practice scenario"],
+            estimatedMinutes: 15,
+          },
+          null,
+          2,
+        )}\n`,
+      );
+      await upsertI18nKeys(cwd, {
+        [`tf.${id}.title`]: [`Terminal lab ${id}`, `Lab Terminal ${id}`],
+      });
+      console.log(`Added terminal-lab ${labFile}`);
+      console.log(`Added TF scenario ${tfFile}`);
+      break;
+    }
     default:
       throw new Error(`Unknown kind: ${kind}`);
+  }
+}
+
+async function readAppId(cwd: string): Promise<string> {
+  try {
+    const raw = JSON.parse(
+      await readFile(path.join(cwd, "content", "app.manifest.json"), "utf8"),
+    ) as { appId?: string };
+    return raw.appId ?? "app";
+  } catch {
+    return "app";
+  }
+}
+
+async function assertNewFile(file: string): Promise<void> {
+  try {
+    await access(file);
+    throw new Error(`Already exists: ${file}`);
+  } catch (e) {
+    if (e instanceof Error && e.message.startsWith("Already exists")) throw e;
+    if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e;
+  }
+}
+
+async function upsertI18nKeys(
+  cwd: string,
+  pairs: Record<string, [string, string]>,
+): Promise<void> {
+  for (const locale of ["en", "es"] as const) {
+    const file = path.join(cwd, "content", "i18n", `${locale}.json`);
+    const bundle = JSON.parse(await readFile(file, "utf8")) as {
+      locale: string;
+      strings: Record<string, string>;
+    };
+    for (const [key, [en, es]] of Object.entries(pairs)) {
+      if (!(key in bundle.strings)) {
+        bundle.strings[key] = locale === "en" ? en : es;
+      }
+    }
+    await writeFile(file, `${JSON.stringify(bundle, null, 2)}\n`, "utf8");
   }
 }
 

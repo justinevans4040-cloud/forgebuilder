@@ -18,7 +18,7 @@
     "lint": "tsc -p tsconfig.json --noEmit",
     "doctor": "node apps/cli/dist/bin.js doctor",
     "forge": "node apps/cli/dist/bin.js",
-    "check": "npm run build && npm run lint && npm run test:unit && npm run forge -- validate examples/ai-ml",
+    "check": "npm run build && npm run generate -w @forgefront/schema && npm run lint && npm run test:unit && npm run forge -- validate examples/ai-ml",
     "check:full": "npm run check && npm run smoketest"
   },
   "engines": {
