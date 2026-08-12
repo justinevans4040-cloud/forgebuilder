@@ -1,0 +1,77 @@
+{
+  "id": "foundations-05-sim",
+  "lessonId": "foundations-05",
+  "titleKey": "lesson.foundations-05.sim.title",
+  "descriptionKey": "sim.foundations-05.desc",
+  "steps": [
+    {
+      "id": "step-1",
+      "labelKey": "sim.foundations-05.step1",
+      "resultKey": "sim.foundations-05.result",
+      "failKey": "sim.foundations-05.fail1",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "sim.foundations-05.step1.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "sim.foundations-05.step1.b",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelKey": "sim.foundations-05.step1.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "labelKey": "sim.foundations-05.step2",
+      "resultKey": "sim.foundations-05.result",
+      "failKey": "sim.foundations-05.fail2",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "sim.foundations-05.step2.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "sim.foundations-05.step2.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "sim.foundations-05.step2.c",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "labelKey": "sim.foundations-05.step3",
+      "resultKey": "sim.foundations-05.result",
+      "failKey": "sim.foundations-05.fail3",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "sim.foundations-05.step3.a",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelKey": "sim.foundations-05.step3.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "sim.foundations-05.step3.c",
+          "correct": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "sample-lesson-01",
+  "moduleId": "foundations",
+  "order": 1,
+  "titleKey": "lesson.sample.title",
+  "summaryKey": "lesson.sample.summary",
+  "estimatedMinutes": 20,
+  "blocks": [
+    {
+      "type": "theory",
+      "id": "t1",
+      "titleKey": "lesson.sample.theory.title",
+      "bodyKey": "lesson.sample.theory.body"
+    },
+    {
+      "type": "mental_model",
+      "id": "m1",
+      "titleKey": "lesson.sample.model.title",
+      "bodyKey": "lesson.sample.model.body"
+    },
+    {
+      "type": "example",
+      "id": "e1",
+      "titleKey": "lesson.sample.example.title",
+      "bodyKey": "lesson.sample.example.body"
+    },
+    {
+      "type": "simulation",
+      "id": "s1",
+      "titleKey": "lesson.sample.sim.title",
+      "simulationId": "sample-sim-01"
+    },
+    {
+      "type": "check",
+      "id": "c1",
+      "titleKey": "lesson.sample.check.title",
+      "assessmentId": "sample-check-01"
+    },
+    {
+      "type": "terminal_forge",
+      "id": "tf1",
+      "titleKey": "lesson.sample.tf.title",
+      "scenarioId": "tf-data-analytics-01"
+    },
+    {
+      "type": "reflection",
+      "id": "r1",
+      "titleKey": "lesson.sample.reflect.title",
+      "promptKey": "lesson.sample.reflect.prompt"
+    }
+  ]
+}

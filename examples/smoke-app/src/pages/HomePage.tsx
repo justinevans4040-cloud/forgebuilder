@@ -1,17 +1,15 @@
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@forgefront/ui-components";
-import {
-  createLaunchClaims,
-  encodeHandoffPreview,
-} from "@forgefront/terminal-forge-sdk";
 import { useEffect, useState } from "react";
 import { useLearner } from "../state";
+import { launchOrPreviewTf } from "../tfLaunch";
 
 export function HomePage() {
-  const { i18n, lesson, snapshot, manifest, store, refresh } = useLearner();
+  const { i18n, lesson, snapshot, manifest, store, refresh, moduleLessons, moduleId, terminalLab } =
+    useLearner();
   const location = useLocation();
   const progress = snapshot.lessons[lesson.id];
-  const [tfUri, setTfUri] = useState<string | null>(null);
+  const [tfStatus, setTfStatus] = useState<string | null>(null);
   const focusTf = new URLSearchParams(location.search).get("focus") === "tf";
 
   useEffect(() => {
@@ -62,6 +60,23 @@ export function HomePage() {
         <Link to={`/lesson/${lesson.id}`} data-testid="ff-open-lesson" className="cta-link">
           <Button testId="ff-home-continue">{i18n.t("home.continue")}</Button>
         </Link>
+
+        {moduleLessons.length > 0 ? (
+          <ul className="lesson-list" data-testid="ff-module-lessons">
+            {moduleLessons.map((item) => (
+              <li key={item.id}>
+                <Link to={`/lesson/${item.id}`} data-testid={`ff-open-lesson-${item.id}`}>
+                  {i18n.t(item.titleKey)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        {moduleId ? (
+          <p className="muted" data-testid="ff-active-module">
+            {i18n.t("home.module")}: {moduleId}
+          </p>
+        ) : null}
       </section>
 
       <section className="home-tf" data-testid="ff-home-tf" id="ff-home-tf">
@@ -70,29 +85,31 @@ export function HomePage() {
         <div className="tf-actions">
           <Button
             testId="ff-home-tf-apply"
-            onClick={() => {
-              const claims = createLaunchClaims({
+            onClick={async () => {
+              const result = await launchOrPreviewTf({
                 appId: manifest.appId,
                 lessonId: lesson.id,
-                scenarioId: `tf-${manifest.appId}-01`,
-                mode: "practice",
+                scenarioId: terminalLab?.scenarioId ?? `tf-${manifest.appId}-01`,
                 locale: snapshot.locale,
+                learnerId: "local-learner",
               });
-              setTfUri(encodeHandoffPreview(claims));
-              store.upsertLesson({
-                lessonId: lesson.id,
-                state: "practiced",
-                updatedAt: Date.now(),
-              });
-              refresh();
+              setTfStatus(result.message);
+              if (result.launched || result.previewUri) {
+                store.upsertLesson({
+                  lessonId: lesson.id,
+                  state: "practiced",
+                  updatedAt: Date.now(),
+                });
+                refresh();
+              }
             }}
           >
             {i18n.t("home.tfApply")}
           </Button>
         </div>
-        {tfUri ? (
+        {tfStatus ? (
           <pre className="preview-box" data-testid="ff-home-tf-uri">
-            {tfUri}
+            {tfStatus}
           </pre>
         ) : null}
       </section>

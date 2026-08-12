@@ -22,7 +22,7 @@ export function evaluatePackagingGate(manifest: AppManifest): PackagingGateResul
   }
 
   if (manifest.packaging.packageIdentityName.includes("Placeholder")) {
-    warnings.push("packageIdentityName is still a Placeholder — replace before Partner Center submit");
+    blockers.push("packageIdentityNameMustNotContainPlaceholder");
   }
 
   for (const required of DEFAULT_BLOCKERS) {
@@ -39,19 +39,25 @@ export function evaluatePackagingGate(manifest: AppManifest): PackagingGateResul
 }
 
 export function electronBuilderStub(appId: string): Record<string, unknown> {
+  const pkg = appId.replace(/-/g, "");
   return {
-    appId: `com.forgefrontsystems.${appId.replace(/-/g, "")}`,
+    appId: `com.forgefrontsystems.${pkg}`,
     productName: `${appId} (ForgeFront Systems)`,
-    directories: ["nsis"],
+    directories: { output: "release" },
     files: ["dist/**/*", "electron/**/*"],
     win: {
-      target: ["nsis"],
-      // PLACEHOLDER — final icons blocked until art approved
-      icon: "assets/icons/placeholder-icon.ico",
+      target: ["nsis", "appx"],
+      icon: "assets/icons/app.ico",
     },
     nsis: {
       oneClick: false,
       allowToChangeInstallationDirectory: true,
+    },
+    appx: {
+      identityName: `ForgeFrontSystems.${pkg}.Placeholder`,
+      publisher: "CN=ForgeFront Systems",
+      publisherDisplayName: COMPANY_NAME,
+      applicationId: pkg,
     },
     publish: null,
   };

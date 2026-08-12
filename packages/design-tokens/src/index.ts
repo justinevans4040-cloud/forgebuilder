@@ -1,14 +1,15 @@
-/** ForgeFront subject-app visual contract: red / black / white (obsidian + forge crimson). */
+/** ForgeFront subject-app visual contract: obsidian, forge crimson, gold edge. */
 export const forgeTokens = {
   color: {
-    bg: "#0B0B0C",
-    bgElevated: "#141416",
-    surface: "#1A1A1D",
-    border: "#2A2A2E",
-    text: "#F5F5F5",
-    textMuted: "#A3A3A8",
+    bg: "#070708",
+    bgElevated: "#101014",
+    surface: "#17171c",
+    border: "#2c2c34",
+    text: "#f6f4ef",
+    textMuted: "#9b9ba6",
     crimson: "#C8102E",
     crimsonHover: "#E11D3A",
+    gold: "#d4b45a",
     white: "#FFFFFF",
     success: "#3DDC97",
     warning: "#F5A524",
@@ -27,8 +28,9 @@ export const forgeTokens = {
     xl: "40px",
   },
   radius: {
-    sm: "4px",
-    md: "8px",
+    sm: "8px",
+    md: "14px",
+    lg: "22px",
   },
 } as const;
 

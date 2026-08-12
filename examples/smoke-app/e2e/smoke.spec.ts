@@ -33,7 +33,7 @@ test("learning loop smoke", async ({ page }) => {
 
   await page.getByTestId("ff-lesson-tf-preview-cta").click();
   await expect(page.getByTestId("ff-lesson-tf-preview-uri")).toContainText(
-    "forge-tf-preview://",
+    "terminalforge://launch?token=",
   );
   await page.getByTestId("ff-lesson-continue").click();
 

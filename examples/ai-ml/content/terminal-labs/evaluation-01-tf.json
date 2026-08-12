@@ -1,0 +1,8 @@
+{
+  "id": "evaluation-01-tf",
+  "scenarioId": "tf-ai-ml-eval-01",
+  "lessonId": "evaluation-01",
+  "titleKey": "lesson.evaluation-01.tf.title",
+  "mode": "practice",
+  "difficulty": "intro"
+}

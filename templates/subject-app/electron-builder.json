@@ -1,6 +1,7 @@
 {
   "appId": "com.forgefrontsystems.{{APP_PACKAGE}}",
   "productName": "{{APP_TITLE}}",
+  "electronVersion": "34.3.0",
   "directories": {
     "output": "release"
   },
@@ -9,12 +10,19 @@
     "electron/**/*"
   ],
   "win": {
-    "target": ["nsis"],
-    "icon": "assets/icons/placeholder-icon.ico"
+    "target": ["nsis", "appx"],
+    "icon": "assets/icons/app.ico"
   },
   "nsis": {
     "oneClick": false,
     "allowToChangeInstallationDirectory": true
+  },
+  "appx": {
+    "identityName": "ForgeFrontSystems.{{APP_PACKAGE}}.Placeholder",
+    "publisher": "CN=ForgeFront Systems",
+    "publisherDisplayName": "ForgeFront Systems",
+    "applicationId": "{{APP_PACKAGE}}",
+    "displayName": "{{APP_TITLE}}"
   },
   "publish": null
 }

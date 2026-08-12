@@ -1,0 +1,11 @@
+{
+  "scenarioId": "tf-ai-ml-eval-01",
+  "title": "Confusion-matrix scored lab",
+  "mode": "practice",
+  "difficulty": "intro",
+  "objectives": [
+    "Name FP vs FN",
+    "Refuse one-number theater"
+  ],
+  "estimatedMinutes": 18
+}

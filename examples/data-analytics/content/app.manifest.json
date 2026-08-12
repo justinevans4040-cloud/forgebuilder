@@ -1,0 +1,73 @@
+{
+  "appId": "data-analytics",
+  "displayNameKey": "app.title",
+  "companyName": "ForgeFront Systems",
+  "version": "0.1.0",
+  "locales": [
+    "en",
+    "es"
+  ],
+  "defaultLocale": "en",
+  "modules": [
+    {
+      "id": "foundations",
+      "titleKey": "module.foundations.title",
+      "status": "live",
+      "lessonIds": [
+        "sample-lesson-01",
+        "types-of-ml",
+        "sql-intro"
+      ]
+    },
+    {
+      "id": "data-features",
+      "titleKey": "module.data.title",
+      "status": "planned",
+      "lessonIds": []
+    },
+    {
+      "id": "model-training",
+      "titleKey": "module.training.title",
+      "status": "planned",
+      "lessonIds": []
+    },
+    {
+      "id": "evaluation",
+      "titleKey": "module.evaluation.title",
+      "status": "planned",
+      "lessonIds": []
+    },
+    {
+      "id": "neural-networks",
+      "titleKey": "module.neural.title",
+      "status": "planned",
+      "lessonIds": []
+    },
+    {
+      "id": "mlops",
+      "titleKey": "module.mlops.title",
+      "status": "planned",
+      "lessonIds": []
+    },
+    {
+      "id": "ethics",
+      "titleKey": "module.ethics.title",
+      "status": "planned",
+      "lessonIds": []
+    }
+  ],
+  "terminalForge": {
+    "sdkContractVersion": "1.0.0",
+    "handoffPreviewOnly": false
+  },
+  "packaging": {
+    "packageIdentityName": "ForgeFrontSystems.dataanalytics.Placeholder",
+    "publisherDisplayName": "ForgeFront Systems",
+    "blockedUntilResolved": [
+      "partnerCenterIdentity",
+      "finalStoreIcons",
+      "privacyPolicyUrl",
+      "ageRatingsQuestionnaire"
+    ]
+  }
+}

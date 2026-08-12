@@ -2,56 +2,134 @@
   "appId": "ai-ml",
   "displayNameKey": "app.title",
   "companyName": "ForgeFront Systems",
-  "version": "0.1.0",
-  "locales": ["en", "es"],
+  "version": "0.2.0",
+  "locales": [
+    "en",
+    "es"
+  ],
   "defaultLocale": "en",
+  "trainingStandard": "certification",
   "modules": [
     {
       "id": "foundations",
       "titleKey": "module.foundations.title",
       "status": "live",
-      "lessonIds": ["sample-lesson-01"]
+      "kind": "standard",
+      "lessonIds": [
+        "sample-lesson-01",
+        "types-of-ml",
+        "foundations-03",
+        "foundations-04",
+        "foundations-05",
+        "foundations-06",
+        "foundations-exam-01"
+      ]
     },
     {
       "id": "data-features",
       "titleKey": "module.data.title",
-      "status": "planned",
-      "lessonIds": []
+      "status": "live",
+      "kind": "standard",
+      "lessonIds": [
+        "data-features-01",
+        "data-02",
+        "data-03",
+        "data-04",
+        "data-05",
+        "data-exam-01"
+      ]
     },
     {
       "id": "model-training",
       "titleKey": "module.training.title",
-      "status": "planned",
-      "lessonIds": []
+      "status": "live",
+      "kind": "standard",
+      "lessonIds": [
+        "model-training-01",
+        "train-02",
+        "train-03",
+        "train-04",
+        "train-05",
+        "train-06",
+        "train-exam-01"
+      ]
     },
     {
       "id": "evaluation",
       "titleKey": "module.evaluation.title",
-      "status": "planned",
-      "lessonIds": []
+      "status": "live",
+      "kind": "standard",
+      "lessonIds": [
+        "evaluation-01",
+        "eval-02",
+        "eval-03",
+        "eval-04",
+        "eval-05",
+        "eval-06",
+        "eval-07",
+        "eval-exam-01"
+      ]
     },
     {
       "id": "neural-networks",
       "titleKey": "module.neural.title",
-      "status": "planned",
-      "lessonIds": []
+      "status": "live",
+      "kind": "standard",
+      "lessonIds": [
+        "neural-01",
+        "neural-02",
+        "neural-03",
+        "neural-04",
+        "neural-05",
+        "neural-06",
+        "neural-exam-01"
+      ]
     },
     {
       "id": "mlops",
       "titleKey": "module.mlops.title",
-      "status": "planned",
-      "lessonIds": []
+      "status": "live",
+      "kind": "standard",
+      "lessonIds": [
+        "mlops-01",
+        "mlops-02",
+        "mlops-03",
+        "mlops-04",
+        "mlops-05",
+        "mlops-06",
+        "mlops-07",
+        "mlops-exam-01"
+      ]
     },
     {
       "id": "ethics",
       "titleKey": "module.ethics.title",
-      "status": "planned",
-      "lessonIds": []
+      "status": "live",
+      "kind": "standard",
+      "lessonIds": [
+        "ethics-01",
+        "ethics-02",
+        "ethics-03",
+        "ethics-04",
+        "ethics-05",
+        "ethics-06",
+        "ethics-07",
+        "ethics-exam-01"
+      ]
+    },
+    {
+      "id": "certification",
+      "titleKey": "module.certification.title",
+      "status": "live",
+      "kind": "certification",
+      "lessonIds": [
+        "cert-exam-01"
+      ]
     }
   ],
   "terminalForge": {
-    "sdkContractVersion": "0.1.0",
-    "handoffPreviewOnly": true
+    "sdkContractVersion": "1.0.0",
+    "handoffPreviewOnly": false
   },
   "packaging": {
     "packageIdentityName": "ForgeFrontSystems.aiml.Placeholder",

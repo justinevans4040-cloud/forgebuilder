@@ -1,0 +1,11 @@
+{
+  "scenarioId": "tf-ai-ml-data-02",
+  "title": "Honest splits scored lab",
+  "mode": "practice",
+  "difficulty": "core",
+  "objectives": [
+    "Pick split unit",
+    "Reject burned tests"
+  ],
+  "estimatedMinutes": 18
+}

@@ -1,0 +1,17 @@
+{
+  "id": "eval-exam-01",
+  "moduleId": "evaluation",
+  "order": 8,
+  "role": "module_exam",
+  "titleKey": "lesson.eval-exam-01.title",
+  "summaryKey": "lesson.eval-exam-01.summary",
+  "estimatedMinutes": 28,
+  "blocks": [
+    {
+      "type": "check",
+      "id": "eval-exam-01-c",
+      "titleKey": "lesson.eval-exam-01.check.title",
+      "assessmentId": "eval-exam-01-check"
+    }
+  ]
+}

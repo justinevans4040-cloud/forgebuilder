@@ -1,0 +1,59 @@
+{
+  "id": "train-02",
+  "moduleId": "model-training",
+  "order": 2,
+  "role": "lesson",
+  "titleKey": "lesson.train-02.title",
+  "summaryKey": "lesson.train-02.summary",
+  "estimatedMinutes": 22,
+  "blocks": [
+    {
+      "type": "theory",
+      "id": "train-02-t",
+      "titleKey": "lesson.train-02.theory.title",
+      "bodyKey": "lesson.train-02.theory.body"
+    },
+    {
+      "type": "mental_model",
+      "id": "train-02-m",
+      "titleKey": "lesson.train-02.model.title",
+      "bodyKey": "lesson.train-02.model.body"
+    },
+    {
+      "type": "example",
+      "id": "train-02-e",
+      "titleKey": "lesson.train-02.example.title",
+      "bodyKey": "lesson.train-02.example.body"
+    },
+    {
+      "type": "example",
+      "id": "train-02-w",
+      "titleKey": "lesson.train-02.worked.title",
+      "bodyKey": "lesson.train-02.worked.body"
+    },
+    {
+      "type": "simulation",
+      "id": "train-02-s",
+      "titleKey": "lesson.train-02.sim.title",
+      "simulationId": "train-02-sim"
+    },
+    {
+      "type": "check",
+      "id": "train-02-c",
+      "titleKey": "lesson.train-02.check.title",
+      "assessmentId": "train-02-check"
+    },
+    {
+      "type": "terminal_forge",
+      "id": "train-02-tf",
+      "titleKey": "lesson.train-02.tf.title",
+      "scenarioId": "tf-ai-ml-train-02"
+    },
+    {
+      "type": "reflection",
+      "id": "train-02-r",
+      "titleKey": "lesson.train-02.reflect.title",
+      "promptKey": "lesson.train-02.reflect.prompt"
+    }
+  ]
+}

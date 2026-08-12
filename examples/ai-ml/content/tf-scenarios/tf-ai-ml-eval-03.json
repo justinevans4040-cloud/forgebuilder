@@ -1,0 +1,11 @@
+{
+  "scenarioId": "tf-ai-ml-eval-03",
+  "title": "Baseline scored lab",
+  "mode": "practice",
+  "difficulty": "core",
+  "objectives": [
+    "Name a dummy",
+    "Refuse accuracy-only on rare events"
+  ],
+  "estimatedMinutes": 18
+}

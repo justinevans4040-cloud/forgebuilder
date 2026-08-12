@@ -1,0 +1,22 @@
+{
+  "id": "types-of-ml",
+  "moduleId": "foundations",
+  "order": 2,
+  "titleKey": "lesson.types.title",
+  "summaryKey": "lesson.types.summary",
+  "estimatedMinutes": 12,
+  "blocks": [
+    {
+      "type": "theory",
+      "id": "types-theory",
+      "titleKey": "lesson.types.theory.title",
+      "bodyKey": "lesson.types.theory.body"
+    },
+    {
+      "type": "reflection",
+      "id": "types-reflect",
+      "titleKey": "lesson.types.reflect.title",
+      "promptKey": "lesson.types.reflect.prompt"
+    }
+  ]
+}

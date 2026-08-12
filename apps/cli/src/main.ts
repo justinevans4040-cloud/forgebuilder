@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { AppManifest, COMPANY_NAME, LessonManifest, AssessmentManifest, SimulationManifest, TerminalLabManifest, LocalizationBundle } from "@forgefront/schema";
 import { assertBilingualParity } from "@forgefront/localization";
 import { evaluatePackagingGate } from "@forgefront/store-packaging";
-import { assertLessonFlow } from "@forgefront/lesson-engine";
+import { assertCertificationCurriculum, assertLessonFlow } from "@forgefront/lesson-engine";
 import { TfScenarioManifest } from "@forgefront/terminal-forge-sdk";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -65,7 +65,7 @@ function helpText(): string {
 
 Usage:
   forge new <app-id>          Scaffold a subject app (category id)
-  forge add <kind> <id>       Add lesson|assessment|simulation|terminal-lab (+ i18n stubs)
+  forge add <kind> <id> [moduleId]  Add lesson|assessment|simulation|terminal-lab (+ manifest)
   forge validate [path]       Validate manifests + bilingual parity
   forge doctor                Environment + company-name checks
   forge dev | test | build | build windows
@@ -132,6 +132,8 @@ async function copyTemplate(
     const to = path.join(dest, toName);
     if (entry.isDirectory()) {
       await copyTemplate(from, to, vars);
+    } else if (/\.(ico|png|jpe?g|gif|webp|woff2?|ttf|eot|bmp)$/i.test(entry.name)) {
+      await cp(from, to);
     } else {
       const raw = await readFile(from, "utf8");
       await writeFile(to, replaceVars(raw, vars), "utf8");
@@ -155,9 +157,11 @@ function titleCase(appId: string): string {
 }
 
 async function cmdAdd(args: string[]): Promise<void> {
-  const [kind, id] = args;
+  const [kind, id, moduleId] = args;
   if (!kind || !id) {
-    throw new Error("Usage: forge add <lesson|assessment|simulation|terminal-lab> <id>");
+    throw new Error(
+      "Usage: forge add <lesson|assessment|simulation|terminal-lab> <id> [moduleId]",
+    );
   }
   if (!/^[a-z][a-z0-9-]*$/.test(id)) {
     throw new Error("id must be lowercase kebab-case");
@@ -209,6 +213,7 @@ async function cmdAdd(args: string[]): Promise<void> {
         [`lesson.${id}.reflect.title`]: ["Reflection", "Reflexión"],
         [`lesson.${id}.reflect.prompt`]: ["What changed?", "¿Qué cambió?"],
       });
+      await attachLessonToManifest(cwd, id, moduleId);
       console.log(`Added lesson ${lessonPath}`);
       break;
     }
@@ -223,7 +228,7 @@ async function cmdAdd(args: string[]): Promise<void> {
             id,
             lessonId: "sample-lesson-01",
             titleKey: `assessment.${id}.title`,
-            passThreshold: 0.7,
+            passThreshold: 0.8,
             items: [
               {
                 id: "q1",
@@ -333,6 +338,35 @@ async function cmdAdd(args: string[]): Promise<void> {
   }
 }
 
+async function attachLessonToManifest(
+  cwd: string,
+  lessonId: string,
+  moduleId?: string,
+): Promise<void> {
+  const manifestPath = path.join(cwd, "content", "app.manifest.json");
+  const manifest = AppManifest.parse(JSON.parse(await readFile(manifestPath, "utf8")));
+  const target = moduleId
+    ? manifest.modules.find((m) => m.id === moduleId)
+    : manifest.modules.find((m) => m.status === "live");
+  if (!target) {
+    throw new Error(
+      moduleId
+        ? `Unknown module "${moduleId}" in app.manifest.json`
+        : "No live module to attach this lesson. Pass a moduleId or promote a module to live.",
+    );
+  }
+  if (target.status === "planned") {
+    throw new Error(
+      `Cannot add lesson to planned module "${target.id}". Promote it to live first.`,
+    );
+  }
+  if (!target.lessonIds.includes(lessonId)) {
+    target.lessonIds.push(lessonId);
+  }
+  await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
+  console.log(`Manifest updated: ${target.id} ← ${lessonId}`);
+}
+
 async function readAppId(cwd: string): Promise<string> {
   try {
     const raw = JSON.parse(
@@ -428,14 +462,16 @@ async function cmdValidate(target: string): Promise<void> {
     }
   }
 
+  const assessments: AssessmentManifest[] = [];
+  const simulations: SimulationManifest[] = [];
   for (const sub of ["assessments", "simulations", "terminal-labs"] as const) {
     const dir = path.join(root, "content", sub);
     try {
       const files = (await readdir(dir)).filter((f) => f.endsWith(".json"));
       for (const f of files) {
         const data = JSON.parse(await readFile(path.join(dir, f), "utf8"));
-        if (sub === "assessments") AssessmentManifest.parse(data);
-        if (sub === "simulations") SimulationManifest.parse(data);
+        if (sub === "assessments") assessments.push(AssessmentManifest.parse(data));
+        if (sub === "simulations") simulations.push(SimulationManifest.parse(data));
         if (sub === "terminal-labs") {
           TerminalLabManifest.parse(data);
           const tfPath = path.join(root, "content", "tf-scenarios", `${data.scenarioId}.json`);
@@ -450,6 +486,19 @@ async function cmdValidate(target: string): Promise<void> {
       throw e;
     }
   }
+
+  const parsedLessons: LessonManifest[] = [];
+  for (const f of lessonFiles) {
+    parsedLessons.push(
+      LessonManifest.parse(JSON.parse(await readFile(path.join(lessonsDir, f), "utf8"))),
+    );
+  }
+  assertCertificationCurriculum({
+    manifest,
+    lessons: parsedLessons,
+    assessments,
+    simulations,
+  });
 
   const gate = evaluatePackagingGate(manifest);
   console.log(`Validated ${manifest.appId} @ ${root}`);

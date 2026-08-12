@@ -1,0 +1,8 @@
+{
+  "id": "train-06-tf",
+  "scenarioId": "tf-ai-ml-train-06",
+  "lessonId": "train-06",
+  "titleKey": "lesson.train-06.tf.title",
+  "mode": "practice",
+  "difficulty": "core"
+}

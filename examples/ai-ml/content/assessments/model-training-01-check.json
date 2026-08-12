@@ -1,0 +1,118 @@
+{
+  "id": "model-training-01-check",
+  "lessonId": "model-training-01",
+  "titleKey": "lesson.model-training-01.check.title",
+  "passThreshold": 0.8,
+  "items": [
+    {
+      "id": "q1",
+      "promptKey": "check.model-training-01.q1.prompt",
+      "explanationKey": "check.model-training-01.q1.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.model-training-01.q1.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "check.model-training-01.q1.b",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelKey": "check.model-training-01.q1.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "promptKey": "check.model-training-01.q2.prompt",
+      "explanationKey": "check.model-training-01.q2.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.model-training-01.q2.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "check.model-training-01.q2.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.model-training-01.q2.c",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "promptKey": "check.model-training-01.q3.prompt",
+      "explanationKey": "check.model-training-01.q3.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.model-training-01.q3.a",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelKey": "check.model-training-01.q3.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.model-training-01.q3.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "promptKey": "check.model-training-01.q4.prompt",
+      "explanationKey": "check.model-training-01.q4.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.model-training-01.q4.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "check.model-training-01.q4.b",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelKey": "check.model-training-01.q4.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "promptKey": "check.model-training-01.q5.prompt",
+      "explanationKey": "check.model-training-01.q5.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.model-training-01.q5.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "check.model-training-01.q5.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.model-training-01.q5.c",
+          "correct": true
+        }
+      ]
+    }
+  ]
+}

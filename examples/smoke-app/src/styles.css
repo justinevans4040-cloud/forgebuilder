@@ -203,6 +203,16 @@ a:hover {
   border-color: var(--ff-danger);
 }
 
+.lesson-list {
+  margin: 16px 0 0;
+  padding-left: 18px;
+  line-height: 1.6;
+}
+
+.lesson-list a {
+  font-weight: 600;
+}
+
 .preview-box {
   font-family: var(--ff-font-mono);
   font-size: 12px;

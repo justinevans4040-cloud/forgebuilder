@@ -1,0 +1,11 @@
+{
+  "scenarioId": "tf-ai-ml-foundations-01",
+  "title": "AI / ML foundations scored lab",
+  "mode": "practice",
+  "difficulty": "intro",
+  "objectives": [
+    "Frame a prediction problem before touching a library",
+    "Name inputs, decision, and observable result"
+  ],
+  "estimatedMinutes": 18
+}

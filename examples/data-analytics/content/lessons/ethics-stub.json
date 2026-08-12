@@ -1,0 +1,22 @@
+{
+  "id": "ethics-stub",
+  "moduleId": "foundations",
+  "order": 99,
+  "titleKey": "lesson.ethics-stub.title",
+  "summaryKey": "lesson.ethics-stub.summary",
+  "estimatedMinutes": 15,
+  "blocks": [
+    {
+      "type": "theory",
+      "id": "ethics-stub-theory",
+      "titleKey": "lesson.ethics-stub.theory.title",
+      "bodyKey": "lesson.ethics-stub.theory.body"
+    },
+    {
+      "type": "reflection",
+      "id": "ethics-stub-reflect",
+      "titleKey": "lesson.ethics-stub.reflect.title",
+      "promptKey": "lesson.ethics-stub.reflect.prompt"
+    }
+  ]
+}

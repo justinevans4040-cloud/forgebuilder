@@ -1,6 +1,6 @@
 {
-  "scenarioId": "tf-ai-ml-01",
-  "title": "AI / ML intro lab",
+  "scenarioId": "tf-data-analytics-01",
+  "title": "DATA / ANALYTICS intro lab",
   "mode": "practice",
   "difficulty": "intro",
   "objectives": [

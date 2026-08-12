@@ -26,6 +26,31 @@ describe("LearnerStateStore", () => {
     const snap = store.load();
     expect(snap.lessons.l1?.state).toBe("checked");
   });
+
+  it("mints a credential once and keeps the serial", () => {
+    const store = new LearnerStateStore("ai-ml", new MemoryStorage());
+    const first = store.issueCredential({
+      serial: "FF-AIML-20260812-DEADBEEF",
+      appId: "ai-ml",
+      examLessonId: "cert-exam-01",
+      score: 0.94,
+      passThreshold: 0.85,
+      issuedAt: 1,
+    });
+    expect(first.credential?.serial).toBe("FF-AIML-20260812-DEADBEEF");
+    store.issueCredential({
+      serial: "FF-AIML-SHOULD-NOT-STICK",
+      appId: "ai-ml",
+      examLessonId: "cert-exam-01",
+      score: 1,
+      passThreshold: 0.85,
+      issuedAt: 2,
+    });
+    store.setCredentialHolderName("  Alex Rivera  ");
+    const snap = store.load();
+    expect(snap.credential?.serial).toBe("FF-AIML-20260812-DEADBEEF");
+    expect(snap.credential?.holderName).toBe("Alex Rivera");
+  });
 });
 
 describe("IndexedDbStorage", () => {

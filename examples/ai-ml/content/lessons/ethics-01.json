@@ -1,0 +1,59 @@
+{
+  "id": "ethics-01",
+  "moduleId": "ethics",
+  "order": 1,
+  "role": "lesson",
+  "titleKey": "lesson.ethics-01.title",
+  "summaryKey": "lesson.ethics-01.summary",
+  "estimatedMinutes": 22,
+  "blocks": [
+    {
+      "type": "theory",
+      "id": "ethics-01-t",
+      "titleKey": "lesson.ethics-01.theory.title",
+      "bodyKey": "lesson.ethics-01.theory.body"
+    },
+    {
+      "type": "mental_model",
+      "id": "ethics-01-m",
+      "titleKey": "lesson.ethics-01.model.title",
+      "bodyKey": "lesson.ethics-01.model.body"
+    },
+    {
+      "type": "example",
+      "id": "ethics-01-e",
+      "titleKey": "lesson.ethics-01.example.title",
+      "bodyKey": "lesson.ethics-01.example.body"
+    },
+    {
+      "type": "example",
+      "id": "ethics-01-w",
+      "titleKey": "lesson.ethics-01.worked.title",
+      "bodyKey": "lesson.ethics-01.worked.body"
+    },
+    {
+      "type": "simulation",
+      "id": "ethics-01-s",
+      "titleKey": "lesson.ethics-01.sim.title",
+      "simulationId": "ethics-01-sim"
+    },
+    {
+      "type": "check",
+      "id": "ethics-01-c",
+      "titleKey": "lesson.ethics-01.check.title",
+      "assessmentId": "ethics-01-check"
+    },
+    {
+      "type": "terminal_forge",
+      "id": "ethics-01-tf",
+      "titleKey": "lesson.ethics-01.tf.title",
+      "scenarioId": "tf-ai-ml-ethics-01"
+    },
+    {
+      "type": "reflection",
+      "id": "ethics-01-r",
+      "titleKey": "lesson.ethics-01.reflect.title",
+      "promptKey": "lesson.ethics-01.reflect.prompt"
+    }
+  ]
+}

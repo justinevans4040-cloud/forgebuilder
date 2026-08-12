@@ -1,0 +1,11 @@
+{
+  "scenarioId": "tf-ai-ml-ethics-03",
+  "title": "Fairness theater scored lab",
+  "mode": "practice",
+  "difficulty": "core",
+  "objectives": [
+    "Spot proxy swaps",
+    "Refuse rotten-label fairness scores"
+  ],
+  "estimatedMinutes": 18
+}

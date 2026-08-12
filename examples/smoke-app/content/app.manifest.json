@@ -10,7 +10,7 @@
       "id": "foundations",
       "titleKey": "module.foundations.title",
       "status": "live",
-      "lessonIds": ["sample-lesson-01"]
+      "lessonIds": ["sample-lesson-01", "types-of-ml"]
     },
     {
       "id": "data-features",
@@ -50,8 +50,8 @@
     }
   ],
   "terminalForge": {
-    "sdkContractVersion": "0.1.0",
-    "handoffPreviewOnly": true
+    "sdkContractVersion": "1.0.0",
+    "handoffPreviewOnly": false
   },
   "packaging": {
     "packageIdentityName": "ForgeFrontSystems.smokeapp.Placeholder",

@@ -8,10 +8,10 @@ import "./styles.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <LearnerProvider>
-      <BrowserRouter>
+    <BrowserRouter>
+      <LearnerProvider>
         <App />
-      </BrowserRouter>
-    </LearnerProvider>
+      </LearnerProvider>
+    </BrowserRouter>
   </React.StrictMode>,
 );

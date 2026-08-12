@@ -1,0 +1,536 @@
+{
+  "id": "cert-exam-01-check",
+  "lessonId": "cert-exam-01",
+  "titleKey": "lesson.cert-exam-01.check.title",
+  "passThreshold": 0.85,
+  "items": [
+    {
+      "id": "q1",
+      "promptKey": "check.cert-exam-01.q1.prompt",
+      "explanationKey": "check.cert-exam-01.q1.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.cert-exam-01.q1.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "check.cert-exam-01.q1.b",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelKey": "check.cert-exam-01.q1.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "promptKey": "check.cert-exam-01.q2.prompt",
+      "explanationKey": "check.cert-exam-01.q2.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.cert-exam-01.q2.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "check.cert-exam-01.q2.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.cert-exam-01.q2.c",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "promptKey": "check.cert-exam-01.q3.prompt",
+      "explanationKey": "check.cert-exam-01.q3.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.cert-exam-01.q3.a",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelKey": "check.cert-exam-01.q3.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.cert-exam-01.q3.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "promptKey": "check.cert-exam-01.q4.prompt",
+      "explanationKey": "check.cert-exam-01.q4.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.cert-exam-01.q4.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "check.cert-exam-01.q4.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.cert-exam-01.q4.c",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "promptKey": "check.cert-exam-01.q5.prompt",
+      "explanationKey": "check.cert-exam-01.q5.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.cert-exam-01.q5.a",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelKey": "check.cert-exam-01.q5.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.cert-exam-01.q5.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "promptKey": "check.cert-exam-01.q6.prompt",
+      "explanationKey": "check.cert-exam-01.q6.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.cert-exam-01.q6.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "check.cert-exam-01.q6.b",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelKey": "check.cert-exam-01.q6.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "promptKey": "check.cert-exam-01.q7.prompt",
+      "explanationKey": "check.cert-exam-01.q7.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.cert-exam-01.q7.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "check.cert-exam-01.q7.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.cert-exam-01.q7.c",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "promptKey": "check.cert-exam-01.q8.prompt",
+      "explanationKey": "check.cert-exam-01.q8.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.cert-exam-01.q8.a",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelKey": "check.cert-exam-01.q8.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.cert-exam-01.q8.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "promptKey": "check.cert-exam-01.q9.prompt",
+      "explanationKey": "check.cert-exam-01.q9.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.cert-exam-01.q9.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "check.cert-exam-01.q9.b",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelKey": "check.cert-exam-01.q9.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "promptKey": "check.cert-exam-01.q10.prompt",
+      "explanationKey": "check.cert-exam-01.q10.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.cert-exam-01.q10.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "check.cert-exam-01.q10.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.cert-exam-01.q10.c",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "promptKey": "check.cert-exam-01.q11.prompt",
+      "explanationKey": "check.cert-exam-01.q11.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.cert-exam-01.q11.a",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelKey": "check.cert-exam-01.q11.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.cert-exam-01.q11.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "promptKey": "check.cert-exam-01.q12.prompt",
+      "explanationKey": "check.cert-exam-01.q12.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.cert-exam-01.q12.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "check.cert-exam-01.q12.b",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelKey": "check.cert-exam-01.q12.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "promptKey": "check.cert-exam-01.q13.prompt",
+      "explanationKey": "check.cert-exam-01.q13.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.cert-exam-01.q13.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "check.cert-exam-01.q13.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.cert-exam-01.q13.c",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "promptKey": "check.cert-exam-01.q14.prompt",
+      "explanationKey": "check.cert-exam-01.q14.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.cert-exam-01.q14.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "check.cert-exam-01.q14.b",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelKey": "check.cert-exam-01.q14.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "promptKey": "check.cert-exam-01.q15.prompt",
+      "explanationKey": "check.cert-exam-01.q15.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.cert-exam-01.q15.a",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelKey": "check.cert-exam-01.q15.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.cert-exam-01.q15.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "promptKey": "check.cert-exam-01.q16.prompt",
+      "explanationKey": "check.cert-exam-01.q16.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.cert-exam-01.q16.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "check.cert-exam-01.q16.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.cert-exam-01.q16.c",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "promptKey": "check.cert-exam-01.q17.prompt",
+      "explanationKey": "check.cert-exam-01.q17.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.cert-exam-01.q17.a",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelKey": "check.cert-exam-01.q17.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.cert-exam-01.q17.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "promptKey": "check.cert-exam-01.q18.prompt",
+      "explanationKey": "check.cert-exam-01.q18.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.cert-exam-01.q18.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "check.cert-exam-01.q18.b",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelKey": "check.cert-exam-01.q18.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "promptKey": "check.cert-exam-01.q19.prompt",
+      "explanationKey": "check.cert-exam-01.q19.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.cert-exam-01.q19.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "check.cert-exam-01.q19.b",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelKey": "check.cert-exam-01.q19.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "promptKey": "check.cert-exam-01.q20.prompt",
+      "explanationKey": "check.cert-exam-01.q20.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.cert-exam-01.q20.a",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelKey": "check.cert-exam-01.q20.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.cert-exam-01.q20.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "promptKey": "check.cert-exam-01.q21.prompt",
+      "explanationKey": "check.cert-exam-01.q21.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.cert-exam-01.q21.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "check.cert-exam-01.q21.b",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelKey": "check.cert-exam-01.q21.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "promptKey": "check.cert-exam-01.q22.prompt",
+      "explanationKey": "check.cert-exam-01.q22.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.cert-exam-01.q22.a",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelKey": "check.cert-exam-01.q22.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.cert-exam-01.q22.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "promptKey": "check.cert-exam-01.q23.prompt",
+      "explanationKey": "check.cert-exam-01.q23.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.cert-exam-01.q23.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "check.cert-exam-01.q23.b",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelKey": "check.cert-exam-01.q23.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "promptKey": "check.cert-exam-01.q24.prompt",
+      "explanationKey": "check.cert-exam-01.q24.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.cert-exam-01.q24.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "check.cert-exam-01.q24.b",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelKey": "check.cert-exam-01.q24.c",
+          "correct": false
+        }
+      ]
+    }
+  ]
+}

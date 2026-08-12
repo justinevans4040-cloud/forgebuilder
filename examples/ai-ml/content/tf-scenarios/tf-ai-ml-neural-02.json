@@ -1,0 +1,11 @@
+{
+  "scenarioId": "tf-ai-ml-neural-02",
+  "title": "Capacity check scored lab",
+  "mode": "practice",
+  "difficulty": "core",
+  "objectives": [
+    "Treat capacity as risk",
+    "Regularize with a real check"
+  ],
+  "estimatedMinutes": 18
+}

@@ -1,0 +1,17 @@
+{
+  "id": "foundations-exam-01",
+  "moduleId": "foundations",
+  "order": 7,
+  "role": "module_exam",
+  "titleKey": "lesson.foundations-exam-01.title",
+  "summaryKey": "lesson.foundations-exam-01.summary",
+  "estimatedMinutes": 30,
+  "blocks": [
+    {
+      "type": "check",
+      "id": "foundations-exam-01-c",
+      "titleKey": "lesson.foundations-exam-01.check.title",
+      "assessmentId": "foundations-exam-01-check"
+    }
+  ]
+}

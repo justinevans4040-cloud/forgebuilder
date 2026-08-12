@@ -1,0 +1,11 @@
+{
+  "scenarioId": "tf-ai-ml-data-03",
+  "title": "Missingness scored lab",
+  "mode": "practice",
+  "difficulty": "core",
+  "objectives": [
+    "Split before impute",
+    "Refuse label-based fills"
+  ],
+  "estimatedMinutes": 18
+}

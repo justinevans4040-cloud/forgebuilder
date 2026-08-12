@@ -60,10 +60,14 @@ export const LessonBlock = z.discriminatedUnion("type", [
 ]);
 export type LessonBlock = z.infer<typeof LessonBlock>;
 
+export const LessonRole = z.enum(["lesson", "module_exam", "certification"]);
+export type LessonRole = z.infer<typeof LessonRole>;
+
 export const LessonManifest = z.object({
   id: z.string().min(1),
   moduleId: z.string().min(1),
   order: z.number().int().nonnegative(),
+  role: LessonRole.default("lesson"),
   titleKey: z.string().min(1),
   summaryKey: z.string().min(1),
   estimatedMinutes: z.number().positive(),
@@ -91,24 +95,32 @@ export const AssessmentManifest = z.object({
   lessonId: z.string().min(1),
   titleKey: z.string().min(1),
   items: z.array(AssessmentItem).min(1),
-  passThreshold: z.number().min(0).max(1).default(0.7),
+  passThreshold: z.number().min(0).max(1).default(0.8),
 });
 export type AssessmentManifest = z.infer<typeof AssessmentManifest>;
+
+export const SimulationChoice = z.object({
+  id: z.string().min(1),
+  labelKey: z.string().min(1),
+  correct: z.boolean(),
+});
+export type SimulationChoice = z.infer<typeof SimulationChoice>;
+
+export const SimulationStep = z.object({
+  id: z.string().min(1),
+  labelKey: z.string().min(1),
+  resultKey: z.string().min(1),
+  failKey: z.string().min(1).optional(),
+  choices: z.array(SimulationChoice).min(2).optional(),
+});
+export type SimulationStep = z.infer<typeof SimulationStep>;
 
 export const SimulationManifest = z.object({
   id: z.string().min(1),
   lessonId: z.string().min(1),
   titleKey: z.string().min(1),
   descriptionKey: z.string().min(1),
-  steps: z
-    .array(
-      z.object({
-        id: z.string().min(1),
-        labelKey: z.string().min(1),
-        resultKey: z.string().min(1),
-      }),
-    )
-    .min(1),
+  steps: z.array(SimulationStep).min(1),
 });
 export type SimulationManifest = z.infer<typeof SimulationManifest>;
 
@@ -125,11 +137,15 @@ export type TerminalLabManifest = z.infer<typeof TerminalLabManifest>;
 export const ModuleStatus = z.enum(["live", "planned"]);
 export type ModuleStatus = z.infer<typeof ModuleStatus>;
 
+export const ModuleKind = z.enum(["standard", "certification"]);
+export type ModuleKind = z.infer<typeof ModuleKind>;
+
 export const CurriculumModule = z
   .object({
     id: z.string().min(1),
     titleKey: z.string().min(1),
     status: ModuleStatus.default("live"),
+    kind: ModuleKind.default("standard"),
     lessonIds: z.array(z.string().min(1)).default([]),
   })
   .superRefine((mod, ctx) => {
@@ -152,6 +168,7 @@ export const AppManifest = z.object({
   version: z.string().min(1),
   locales: z.array(LocaleCode).min(1),
   defaultLocale: LocaleCode,
+  trainingStandard: z.enum(["prototype", "certification"]).default("prototype"),
   modules: z.array(CurriculumModule).min(1),
   terminalForge: z.object({
     sdkContractVersion: z.string().min(1),
@@ -170,6 +187,18 @@ export const LocalizationBundle = z.object({
   strings: z.record(z.string(), z.string()),
 });
 export type LocalizationBundle = z.infer<typeof LocalizationBundle>;
+
+/** Local course-completion record. Not an accredited diploma or license. */
+export const CourseCredential = z.object({
+  serial: z.string().min(8),
+  appId: z.string().min(1),
+  examLessonId: z.string().min(1),
+  score: z.number().min(0).max(1),
+  passThreshold: z.number().min(0).max(1),
+  issuedAt: z.number(),
+  holderName: z.string().min(1).max(80).optional(),
+});
+export type CourseCredential = z.infer<typeof CourseCredential>;
 
 export function assertCompanyName(value: string): asserts value is "ForgeFront Systems" {
   if (value !== COMPANY_NAME) {

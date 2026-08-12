@@ -1,0 +1,59 @@
+{
+  "id": "data-05",
+  "moduleId": "data-features",
+  "order": 5,
+  "role": "lesson",
+  "titleKey": "lesson.data-05.title",
+  "summaryKey": "lesson.data-05.summary",
+  "estimatedMinutes": 30,
+  "blocks": [
+    {
+      "type": "theory",
+      "id": "data-05-t",
+      "titleKey": "lesson.data-05.theory.title",
+      "bodyKey": "lesson.data-05.theory.body"
+    },
+    {
+      "type": "mental_model",
+      "id": "data-05-m",
+      "titleKey": "lesson.data-05.model.title",
+      "bodyKey": "lesson.data-05.model.body"
+    },
+    {
+      "type": "example",
+      "id": "data-05-e",
+      "titleKey": "lesson.data-05.example.title",
+      "bodyKey": "lesson.data-05.example.body"
+    },
+    {
+      "type": "example",
+      "id": "data-05-w",
+      "titleKey": "lesson.data-05.worked.title",
+      "bodyKey": "lesson.data-05.worked.body"
+    },
+    {
+      "type": "simulation",
+      "id": "data-05-s",
+      "titleKey": "lesson.data-05.sim.title",
+      "simulationId": "data-05-sim"
+    },
+    {
+      "type": "check",
+      "id": "data-05-c",
+      "titleKey": "lesson.data-05.check.title",
+      "assessmentId": "data-05-check"
+    },
+    {
+      "type": "terminal_forge",
+      "id": "data-05-tf",
+      "titleKey": "lesson.data-05.tf.title",
+      "scenarioId": "tf-ai-ml-data-05"
+    },
+    {
+      "type": "reflection",
+      "id": "data-05-r",
+      "titleKey": "lesson.data-05.reflect.title",
+      "promptKey": "lesson.data-05.reflect.prompt"
+    }
+  ]
+}

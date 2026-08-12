@@ -1,0 +1,11 @@
+{
+  "scenarioId": "tf-ai-ml-ethics-01",
+  "title": "Harm and contest scored lab",
+  "mode": "practice",
+  "difficulty": "intro",
+  "objectives": [
+    "Name who is hurt",
+    "Refuse metrics that hide harm"
+  ],
+  "estimatedMinutes": 18
+}
