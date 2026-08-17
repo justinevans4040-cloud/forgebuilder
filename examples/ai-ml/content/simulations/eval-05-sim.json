@@ -1,0 +1,77 @@
+{
+  "id": "eval-05-sim",
+  "lessonId": "eval-05",
+  "titleKey": "lesson.eval-05.sim.title",
+  "descriptionKey": "sim.eval-05.desc",
+  "steps": [
+    {
+      "id": "step-1",
+      "labelKey": "sim.eval-05.step1",
+      "resultKey": "sim.eval-05.result",
+      "failKey": "sim.eval-05.fail1",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "sim.eval-05.step1.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "sim.eval-05.step1.b",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelKey": "sim.eval-05.step1.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "step-2",
+      "labelKey": "sim.eval-05.step2",
+      "resultKey": "sim.eval-05.result",
+      "failKey": "sim.eval-05.fail2",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "sim.eval-05.step2.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "sim.eval-05.step2.b",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelKey": "sim.eval-05.step2.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "step-3",
+      "labelKey": "sim.eval-05.step3",
+      "resultKey": "sim.eval-05.result",
+      "failKey": "sim.eval-05.fail3",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "sim.eval-05.step3.a",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelKey": "sim.eval-05.step3.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "sim.eval-05.step3.c",
+          "correct": false
+        }
+      ]
+    }
+  ]
+}

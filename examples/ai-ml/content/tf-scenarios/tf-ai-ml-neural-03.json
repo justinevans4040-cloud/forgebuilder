@@ -1,0 +1,11 @@
+{
+  "scenarioId": "tf-ai-ml-neural-03",
+  "title": "Representation honesty scored lab",
+  "mode": "practice",
+  "difficulty": "core",
+  "objectives": [
+    "Define sketch without magic",
+    "Require local check before reuse"
+  ],
+  "estimatedMinutes": 18
+}

@@ -1,0 +1,11 @@
+{
+  "scenarioId": "tf-ai-ml-train-01",
+  "title": "Train vs memorize scored lab",
+  "mode": "practice",
+  "difficulty": "intro",
+  "objectives": [
+    "Hold out first",
+    "Name overfit vs underfit"
+  ],
+  "estimatedMinutes": 18
+}

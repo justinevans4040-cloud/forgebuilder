@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LabLaunchTokenClaims",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "kind",
+    "launch_id",
+    "scenario_id",
+    "scenario_version",
+    "app_id",
+    "lesson_id",
+    "learner_id",
+    "locale",
+    "scopes",
+    "nonce",
+    "iat",
+    "exp",
+    "audience"
+  ],
+  "properties": {
+    "schema_id": { "const": "forgefront.learning.core/v1" },
+    "schema_version": { "const": 1 },
+    "kind": { "const": "lab_launch_token_claims" },
+    "launch_id": { "type": "string", "minLength": 1 },
+    "scenario_id": { "type": "string", "minLength": 1 },
+    "scenario_version": { "type": "string", "minLength": 1 },
+    "app_id": { "type": "string", "minLength": 1 },
+    "lesson_id": { "type": "string", "minLength": 1 },
+    "learner_id": { "type": "string", "minLength": 1 },
+    "locale": { "enum": ["en", "es"] },
+    "scopes": {
+      "type": "array",
+      "items": { "enum": ["filesystem", "network", "process", "connector"] }
+    },
+    "nonce": { "type": "string", "minLength": 16 },
+    "iat": { "type": "string", "format": "date-time" },
+    "exp": { "type": "string", "format": "date-time" },
+    "audience": { "const": "terminal-forge" }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "mlops-01",
+  "moduleId": "mlops",
+  "order": 1,
+  "role": "lesson",
+  "titleKey": "lesson.mlops-01.title",
+  "summaryKey": "lesson.mlops-01.summary",
+  "estimatedMinutes": 22,
+  "blocks": [
+    {
+      "type": "theory",
+      "id": "mlops-01-t",
+      "titleKey": "lesson.mlops-01.theory.title",
+      "bodyKey": "lesson.mlops-01.theory.body"
+    },
+    {
+      "type": "mental_model",
+      "id": "mlops-01-m",
+      "titleKey": "lesson.mlops-01.model.title",
+      "bodyKey": "lesson.mlops-01.model.body"
+    },
+    {
+      "type": "example",
+      "id": "mlops-01-e",
+      "titleKey": "lesson.mlops-01.example.title",
+      "bodyKey": "lesson.mlops-01.example.body"
+    },
+    {
+      "type": "example",
+      "id": "mlops-01-w",
+      "titleKey": "lesson.mlops-01.worked.title",
+      "bodyKey": "lesson.mlops-01.worked.body"
+    },
+    {
+      "type": "simulation",
+      "id": "mlops-01-s",
+      "titleKey": "lesson.mlops-01.sim.title",
+      "simulationId": "mlops-01-sim"
+    },
+    {
+      "type": "check",
+      "id": "mlops-01-c",
+      "titleKey": "lesson.mlops-01.check.title",
+      "assessmentId": "mlops-01-check"
+    },
+    {
+      "type": "terminal_forge",
+      "id": "mlops-01-tf",
+      "titleKey": "lesson.mlops-01.tf.title",
+      "scenarioId": "tf-ai-ml-mlops-01"
+    },
+    {
+      "type": "reflection",
+      "id": "mlops-01-r",
+      "titleKey": "lesson.mlops-01.reflect.title",
+      "promptKey": "lesson.mlops-01.reflect.prompt"
+    }
+  ]
+}

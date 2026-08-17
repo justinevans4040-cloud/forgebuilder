@@ -1,0 +1,11 @@
+{
+  "scenarioId": "tf-ai-ml-train-02",
+  "title": "Loss vs understanding scored lab",
+  "mode": "practice",
+  "difficulty": "core",
+  "objectives": [
+    "Define loss as a policy",
+    "Reject zero-train-loss theater"
+  ],
+  "estimatedMinutes": 18
+}

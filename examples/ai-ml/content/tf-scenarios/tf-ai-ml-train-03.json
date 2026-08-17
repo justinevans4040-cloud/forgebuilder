@@ -1,0 +1,11 @@
+{
+  "scenarioId": "tf-ai-ml-train-03",
+  "title": "Sealed test scored lab",
+  "mode": "practice",
+  "difficulty": "core",
+  "objectives": [
+    "Tune on validation",
+    "Keep test sealed"
+  ],
+  "estimatedMinutes": 18
+}

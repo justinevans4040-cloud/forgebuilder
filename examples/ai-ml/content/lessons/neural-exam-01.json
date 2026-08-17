@@ -1,0 +1,17 @@
+{
+  "id": "neural-exam-01",
+  "moduleId": "neural-networks",
+  "order": 7,
+  "role": "module_exam",
+  "titleKey": "lesson.neural-exam-01.title",
+  "summaryKey": "lesson.neural-exam-01.summary",
+  "estimatedMinutes": 28,
+  "blocks": [
+    {
+      "type": "check",
+      "id": "neural-exam-01-c",
+      "titleKey": "lesson.neural-exam-01.check.title",
+      "assessmentId": "neural-exam-01-check"
+    }
+  ]
+}

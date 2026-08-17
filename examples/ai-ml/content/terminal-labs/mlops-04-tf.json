@@ -1,0 +1,8 @@
+{
+  "id": "mlops-04-tf",
+  "scenarioId": "tf-ai-ml-mlops-04",
+  "lessonId": "mlops-04",
+  "titleKey": "lesson.mlops-04.tf.title",
+  "mode": "practice",
+  "difficulty": "core"
+}

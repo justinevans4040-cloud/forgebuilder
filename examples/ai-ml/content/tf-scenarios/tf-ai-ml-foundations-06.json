@@ -1,0 +1,11 @@
+{
+  "scenarioId": "tf-ai-ml-foundations-06",
+  "title": "Base-rate scored lab",
+  "mode": "practice",
+  "difficulty": "core",
+  "objectives": [
+    "Apply the method on a concrete case",
+    "Refuse the hype answer"
+  ],
+  "estimatedMinutes": 18
+}

@@ -1,0 +1,59 @@
+{
+  "id": "neural-06",
+  "moduleId": "neural-networks",
+  "order": 6,
+  "role": "lesson",
+  "titleKey": "lesson.neural-06.title",
+  "summaryKey": "lesson.neural-06.summary",
+  "estimatedMinutes": 34,
+  "blocks": [
+    {
+      "type": "theory",
+      "id": "neural-06-t",
+      "titleKey": "lesson.neural-06.theory.title",
+      "bodyKey": "lesson.neural-06.theory.body"
+    },
+    {
+      "type": "mental_model",
+      "id": "neural-06-m",
+      "titleKey": "lesson.neural-06.model.title",
+      "bodyKey": "lesson.neural-06.model.body"
+    },
+    {
+      "type": "example",
+      "id": "neural-06-e",
+      "titleKey": "lesson.neural-06.example.title",
+      "bodyKey": "lesson.neural-06.example.body"
+    },
+    {
+      "type": "example",
+      "id": "neural-06-w",
+      "titleKey": "lesson.neural-06.worked.title",
+      "bodyKey": "lesson.neural-06.worked.body"
+    },
+    {
+      "type": "simulation",
+      "id": "neural-06-s",
+      "titleKey": "lesson.neural-06.sim.title",
+      "simulationId": "neural-06-sim"
+    },
+    {
+      "type": "check",
+      "id": "neural-06-c",
+      "titleKey": "lesson.neural-06.check.title",
+      "assessmentId": "neural-06-check"
+    },
+    {
+      "type": "terminal_forge",
+      "id": "neural-06-tf",
+      "titleKey": "lesson.neural-06.tf.title",
+      "scenarioId": "tf-ai-ml-neural-06"
+    },
+    {
+      "type": "reflection",
+      "id": "neural-06-r",
+      "titleKey": "lesson.neural-06.reflect.title",
+      "promptKey": "lesson.neural-06.reflect.prompt"
+    }
+  ]
+}

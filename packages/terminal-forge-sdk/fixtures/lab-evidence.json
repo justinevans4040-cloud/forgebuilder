@@ -1,0 +1,18 @@
+{
+  "schema_id": "forgefront.learning.core/v1",
+  "schema_version": 1,
+  "kind": "lab_evidence",
+  "launch_id": "launch-fixture-01",
+  "scenario_id": "tf-ai-ml-foundations-01",
+  "checks": [
+    {
+      "check_id": "complete-practice",
+      "passed": true,
+      "detail": "Learner completed the allowlisted practice scenario"
+    }
+  ],
+  "score": 1,
+  "artifact_refs": [],
+  "completed_at": "2026-08-11T18:10:00.000Z",
+  "completion_signature": "fixture-completion-signature-32chars-min"
+}

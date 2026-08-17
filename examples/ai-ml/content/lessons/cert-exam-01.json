@@ -1,0 +1,17 @@
+{
+  "id": "cert-exam-01",
+  "moduleId": "certification",
+  "order": 1,
+  "role": "certification",
+  "titleKey": "lesson.cert-exam-01.title",
+  "summaryKey": "lesson.cert-exam-01.summary",
+  "estimatedMinutes": 45,
+  "blocks": [
+    {
+      "type": "check",
+      "id": "cert-exam-01-c",
+      "titleKey": "lesson.cert-exam-01.check.title",
+      "assessmentId": "cert-exam-01-check"
+    }
+  ]
+}

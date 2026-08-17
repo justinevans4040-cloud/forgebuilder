@@ -1,0 +1,11 @@
+{
+  "scenarioId": "tf-ai-ml-neural-01",
+  "title": "Neural transform scored lab",
+  "mode": "practice",
+  "difficulty": "intro",
+  "objectives": [
+    "Name input and output",
+    "Reject depth-as-magic"
+  ],
+  "estimatedMinutes": 18
+}

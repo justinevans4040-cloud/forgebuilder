@@ -1,0 +1,17 @@
+{
+  "id": "mlops-exam-01",
+  "moduleId": "mlops",
+  "order": 8,
+  "role": "module_exam",
+  "titleKey": "lesson.mlops-exam-01.title",
+  "summaryKey": "lesson.mlops-exam-01.summary",
+  "estimatedMinutes": 28,
+  "blocks": [
+    {
+      "type": "check",
+      "id": "mlops-exam-01-c",
+      "titleKey": "lesson.mlops-exam-01.check.title",
+      "assessmentId": "mlops-exam-01-check"
+    }
+  ]
+}
