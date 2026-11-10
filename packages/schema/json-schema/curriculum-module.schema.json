@@ -20,6 +20,14 @@
           ],
           "default": "live"
         },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "standard",
+            "certification"
+          ],
+          "default": "standard"
+        },
         "lessonIds": {
           "type": "array",
           "items": {

@@ -5,6 +5,7 @@ import { zodToJsonSchema } from "zod-to-json-schema";
 import {
   AppManifest,
   AssessmentManifest,
+  CourseCredential,
   CurriculumModule,
   LessonManifest,
   LocalizationBundle,
@@ -23,6 +24,7 @@ const schemas: Record<string, unknown> = {
   "simulation-manifest": SimulationManifest,
   "terminal-lab-manifest": TerminalLabManifest,
   "localization-bundle": LocalizationBundle,
+  "course-credential": CourseCredential,
 };
 
 await mkdir(outDir, { recursive: true });

@@ -1,4 +1,4 @@
-import { ProgressState } from "@forgefront/schema";
+import { CourseCredential, ProgressState } from "@forgefront/schema";
 import { z } from "zod";
 
 export const LessonProgress = z.object({
@@ -7,6 +7,8 @@ export const LessonProgress = z.object({
   updatedAt: z.number(),
   checkScore: z.number().min(0).max(1).optional(),
   reflection: z.string().optional(),
+  tfEvidencePassed: z.boolean().optional(),
+  simPassed: z.boolean().optional(),
 });
 export type LessonProgress = z.infer<typeof LessonProgress>;
 
@@ -15,6 +17,7 @@ export const LearnerSnapshot = z.object({
   locale: z.enum(["en", "es"]),
   onboardingComplete: z.boolean(),
   lessons: z.record(z.string(), LessonProgress),
+  credential: CourseCredential.optional(),
   version: z.literal(1),
 });
 export type LearnerSnapshot = z.infer<typeof LearnerSnapshot>;
@@ -249,6 +252,27 @@ export class LearnerStateStore {
       ...progress,
       state: ranked,
       updatedAt: Date.now(),
+    };
+    this.save(snap);
+    return snap;
+  }
+
+  /** First successful capstone only. Serial does not change on retake. */
+  issueCredential(credential: CourseCredential): LearnerSnapshot {
+    const snap = this.load();
+    if (snap.credential) return snap;
+    snap.credential = CourseCredential.parse(credential);
+    this.save(snap);
+    return snap;
+  }
+
+  setCredentialHolderName(name: string): LearnerSnapshot {
+    const snap = this.load();
+    if (!snap.credential) return snap;
+    const trimmed = name.trim().slice(0, 80);
+    snap.credential = {
+      ...snap.credential,
+      holderName: trimmed.length > 0 ? trimmed : undefined,
     };
     this.save(snap);
     return snap;

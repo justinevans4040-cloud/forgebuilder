@@ -36,6 +36,36 @@
               "resultKey": {
                 "type": "string",
                 "minLength": 1
+              },
+              "failKey": {
+                "type": "string",
+                "minLength": 1
+              },
+              "choices": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "labelKey": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "correct": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "labelKey",
+                    "correct"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 2
               }
             },
             "required": [
