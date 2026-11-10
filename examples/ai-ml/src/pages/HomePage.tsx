@@ -219,7 +219,7 @@ export function HomePage() {
               const lessons = lessonsInModule(catalog, mod.id);
               const states = lessons.map((l) => snapshot.lessons[l.id]?.state);
               const mastered = states.filter((s) => s === "mastered").length;
-              const started = states.some((s) => s && s !== "none");
+              const started = states.some((s) => s !== undefined);
               const meta =
                 locale === "es"
                   ? mastered === lessons.length && lessons.length > 0
