@@ -1,4 +1,4 @@
-import { mkdir, readFile, readdir, writeFile, cp, access } from "node:fs/promises";
+import { mkdir, readFile, readdir, writeFile, cp, access, rm } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { AppManifest, COMPANY_NAME, LessonManifest, AssessmentManifest, SimulationManifest, TerminalLabManifest, LocalizationBundle } from "@forgefront/schema";
@@ -22,7 +22,7 @@ export async function main(argv: string[]): Promise<void> {
   const [cmd, ...rest] = argv;
   switch (cmd) {
     case "new":
-      await cmdNew(rest[0]);
+      await cmdNew(rest[0], rest.slice(1));
       break;
     case "add":
       await cmdAdd(rest);
@@ -64,7 +64,7 @@ function helpText(): string {
   return `forge — ForgeFront Systems app factory
 
 Usage:
-  forge new <app-id>          Scaffold a subject app (category id)
+  forge new <app-id> --subject <directory>  Scaffold from a complete subject package
   forge add <kind> <id> [moduleId]  Add lesson|assessment|simulation|terminal-lab (+ manifest)
   forge validate [path]       Validate manifests + bilingual parity
   forge doctor                Environment + company-name checks
@@ -89,11 +89,23 @@ async function cmdDoctor(): Promise<void> {
   if (!okNode) process.exitCode = 1;
 }
 
-async function cmdNew(appId: string | undefined): Promise<void> {
+async function cmdNew(appId: string | undefined, args: string[]): Promise<void> {
   if (!appId) throw new Error("Usage: forge new <app-id>");
   if (!/^[a-z][a-z0-9-]*$/.test(appId)) {
     throw new Error("app-id must be lowercase kebab-case (category id)");
   }
+
+  if (args.length !== 2 || args[0] !== "--subject" || !args[1]) {
+    throw new Error("Provide a subject package: forge new <app-id> --subject <directory>");
+  }
+  const subjectDir = path.resolve(args[1]);
+  const subjectContent = path.join(subjectDir, "content");
+  const subjectLanding = path.join(subjectDir, "landings.ts");
+  const subjectManifest = JSON.parse(await readFile(path.join(subjectContent, "app.manifest.json"), "utf8")) as { appId?: string };
+  if (subjectManifest.appId !== appId) throw new Error(`Subject package appId must be ${appId}`);
+  await access(subjectLanding);
+  await access(path.join(subjectDir, "visual"));
+  await access(path.join(subjectDir, "TermsPage.tsx"));
 
   const outDir = path.join(repoRoot(), "examples", appId);
   try {
@@ -115,6 +127,21 @@ async function cmdNew(appId: string | undefined): Promise<void> {
 
   await mkdir(path.dirname(outDir), { recursive: true });
   await copyTemplate(templateRoot(), outDir, vars);
+  // A subject is a complete content package: never retain another course's lessons.
+  await rm(path.join(outDir, "content"), { recursive: true, force: true });
+  await cp(subjectContent, path.join(outDir, "content"), { recursive: true });
+  await cp(subjectLanding, path.join(outDir, "src", "content", "landings.ts"));
+  await rm(path.join(outDir, "src", "visual"), { recursive: true, force: true });
+  await cp(path.join(subjectDir, "visual"), path.join(outDir, "src", "visual"), { recursive: true });
+  await cp(path.join(subjectDir, "TermsPage.tsx"), path.join(outDir, "src", "pages", "TermsPage.tsx"));
+  for (const name of ["public", "assets"]) {
+    const from = path.join(subjectDir, name);
+    try { await access(from); } catch (e) {
+      if ((e as NodeJS.ErrnoException).code === "ENOENT") continue;
+      throw e;
+    }
+    await cp(from, path.join(outDir, name), { recursive: true, force: true });
+  }
   console.log(`Created examples/${appId}`);
   console.log(`Next: cd examples/${appId} && npm install && npm run dev`);
 }

@@ -203,13 +203,13 @@ export const MODULE_LANDINGS: Record<string, LandingCopy> = {
 
 export const COURSE_STATS = {
   en: [
-    "~318,000 U.S. computer-job openings every year (BLS).",
-    "Tech roles grow ~2× as fast as the overall U.S. workforce (CompTIA).",
+    "About 280,000 U.S. computer and IT openings per year are projected for 2025–2035 (BLS, 2026).",
+    "Computer and IT occupations are projected to grow faster than average from 2025–2035 (BLS, 2026).",
     "59 of every 100 workers need training by 2030 — skill gaps are employers’ #1 barrier (WEF).",
   ],
   es: [
-    "~318,000 vacantes de cómputo al año en EE. UU. (BLS).",
-    "Los roles tech crecen ~2× más rápido que la fuerza laboral total de EE. UU. (CompTIA).",
+    "Se proyectan unas 280.000 vacantes anuales de informática y TI en EE. UU. para 2025–2035 (BLS, 2026).",
+    "Se proyecta que las ocupaciones de informática y TI crezcan más rápido que el promedio entre 2025 y 2035 (BLS, 2026).",
     "59 de cada 100 trabajadores necesitan formación para 2030 — las brechas de habilidades son la barrera #1 (WEF).",
   ],
 };

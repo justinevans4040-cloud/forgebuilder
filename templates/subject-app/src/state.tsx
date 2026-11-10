@@ -24,7 +24,7 @@ import {
   type ContentCatalog,
 } from "./contentCatalog";
 
-const APP_ID = "ai-ml";
+const APP_ID = "{{APP_ID}}";
 
 type Ctx = {
   ready: boolean;
