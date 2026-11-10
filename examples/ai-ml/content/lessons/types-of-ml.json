@@ -1,0 +1,59 @@
+{
+  "id": "types-of-ml",
+  "moduleId": "foundations",
+  "order": 2,
+  "role": "lesson",
+  "titleKey": "lesson.types-of-ml.title",
+  "summaryKey": "lesson.types-of-ml.summary",
+  "estimatedMinutes": 24,
+  "blocks": [
+    {
+      "type": "theory",
+      "id": "types-of-ml-t",
+      "titleKey": "lesson.types-of-ml.theory.title",
+      "bodyKey": "lesson.types-of-ml.theory.body"
+    },
+    {
+      "type": "mental_model",
+      "id": "types-of-ml-m",
+      "titleKey": "lesson.types-of-ml.model.title",
+      "bodyKey": "lesson.types-of-ml.model.body"
+    },
+    {
+      "type": "example",
+      "id": "types-of-ml-e",
+      "titleKey": "lesson.types-of-ml.example.title",
+      "bodyKey": "lesson.types-of-ml.example.body"
+    },
+    {
+      "type": "example",
+      "id": "types-of-ml-w",
+      "titleKey": "lesson.types-of-ml.worked.title",
+      "bodyKey": "lesson.types-of-ml.worked.body"
+    },
+    {
+      "type": "simulation",
+      "id": "types-of-ml-s",
+      "titleKey": "lesson.types-of-ml.sim.title",
+      "simulationId": "types-of-ml-sim"
+    },
+    {
+      "type": "check",
+      "id": "types-of-ml-c",
+      "titleKey": "lesson.types-of-ml.check.title",
+      "assessmentId": "types-of-ml-check"
+    },
+    {
+      "type": "terminal_forge",
+      "id": "types-of-ml-tf",
+      "titleKey": "lesson.types-of-ml.tf.title",
+      "scenarioId": "tf-ai-ml-types-01"
+    },
+    {
+      "type": "reflection",
+      "id": "types-of-ml-r",
+      "titleKey": "lesson.types-of-ml.reflect.title",
+      "promptKey": "lesson.types-of-ml.reflect.prompt"
+    }
+  ]
+}

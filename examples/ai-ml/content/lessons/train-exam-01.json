@@ -1,0 +1,17 @@
+{
+  "id": "train-exam-01",
+  "moduleId": "model-training",
+  "order": 7,
+  "role": "module_exam",
+  "titleKey": "lesson.train-exam-01.title",
+  "summaryKey": "lesson.train-exam-01.summary",
+  "estimatedMinutes": 28,
+  "blocks": [
+    {
+      "type": "check",
+      "id": "train-exam-01-c",
+      "titleKey": "lesson.train-exam-01.check.title",
+      "assessmentId": "train-exam-01-check"
+    }
+  ]
+}

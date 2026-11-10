@@ -13,6 +13,8 @@ test.beforeEach(async ({ page }) => {
 test("learning loop smoke", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByTestId("ff-company")).toHaveText("ForgeFront Systems");
+  await expect(page.getByTestId("ff-emblem")).toBeVisible();
+  await expect(page.getByTestId("ff-emblem-hero")).toBeVisible();
   await page.getByTestId("ff-locale-es").click();
   await page.getByTestId("ff-onboarding-cta").click();
   await expect(page.getByTestId("ff-home")).toBeVisible();
@@ -33,7 +35,7 @@ test("learning loop smoke", async ({ page }) => {
 
   await page.getByTestId("ff-lesson-tf-preview-cta").click();
   await expect(page.getByTestId("ff-lesson-tf-preview-uri")).toContainText(
-    "forge-tf-preview://",
+    "terminalforge://launch?token=",
   );
   await page.getByTestId("ff-lesson-continue").click();
 

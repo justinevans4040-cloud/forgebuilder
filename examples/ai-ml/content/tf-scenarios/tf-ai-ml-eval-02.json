@@ -1,0 +1,11 @@
+{
+  "scenarioId": "tf-ai-ml-eval-02",
+  "title": "Threshold policy scored lab",
+  "mode": "practice",
+  "difficulty": "core",
+  "objectives": [
+    "Define precision vs recall",
+    "Treat 0.5 as unjustified until costs are named"
+  ],
+  "estimatedMinutes": 18
+}

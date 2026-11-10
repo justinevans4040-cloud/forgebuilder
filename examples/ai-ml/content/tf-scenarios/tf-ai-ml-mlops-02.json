@@ -1,0 +1,11 @@
+{
+  "scenarioId": "tf-ai-ml-mlops-02",
+  "title": "Monitoring scored lab",
+  "mode": "practice",
+  "difficulty": "core",
+  "objectives": [
+    "Choose production signals",
+    "Attach humans to alerts"
+  ],
+  "estimatedMinutes": 18
+}

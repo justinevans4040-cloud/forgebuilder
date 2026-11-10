@@ -1,0 +1,11 @@
+{
+  "scenarioId": "tf-ai-ml-types-01",
+  "title": "Types of ML scored lab",
+  "mode": "practice",
+  "difficulty": "core",
+  "objectives": [
+    "Pick type from the feedback signal",
+    "Reject hype labels"
+  ],
+  "estimatedMinutes": 18
+}

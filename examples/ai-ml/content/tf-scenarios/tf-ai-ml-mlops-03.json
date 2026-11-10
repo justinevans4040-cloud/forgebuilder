@@ -1,0 +1,11 @@
+{
+  "scenarioId": "tf-ai-ml-mlops-03",
+  "title": "Rollback scored lab",
+  "mode": "practice",
+  "difficulty": "core",
+  "objectives": [
+    "Require rollback",
+    "Name plug-pull authority"
+  ],
+  "estimatedMinutes": 18
+}

@@ -1,0 +1,8 @@
+{
+  "id": "neural-01-tf",
+  "scenarioId": "tf-ai-ml-neural-01",
+  "lessonId": "neural-01",
+  "titleKey": "lesson.neural-01.tf.title",
+  "mode": "practice",
+  "difficulty": "intro"
+}

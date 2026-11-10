@@ -6,6 +6,9 @@ import { HomePage } from "./pages/HomePage";
 import { LessonPage } from "./pages/LessonPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { ProgressPage } from "./pages/ProgressPage";
+import { CredentialPage } from "./pages/CredentialPage";
+import { TermsPage } from "./pages/TermsPage";
+import { SuiteNotepad } from "./components/SuiteNotepad";
 
 export default function App() {
   const { snapshot, i18n, ready, manifest } = useLearner();
@@ -72,6 +75,22 @@ export default function App() {
       </NavLink>
 
       <div className="side-sep" />
+      {manifest.trainingStandard === "certification" ? (
+        <NavLink
+          to="/credential"
+          data-testid="ff-nav-credential"
+          className={({ isActive }) => (isActive ? "side-link active" : "side-link")}
+        >
+          {i18n.t("nav.credential")}
+        </NavLink>
+      ) : null}
+      <NavLink
+        to="/terms"
+        data-testid="ff-nav-terms"
+        className={({ isActive }) => (isActive ? "side-link active" : "side-link")}
+      >
+        {i18n.t("nav.terms")}
+      </NavLink>
       <NavLink
         to="/progress"
         data-testid="ff-nav-progress"
@@ -94,6 +113,7 @@ export default function App() {
   return (
     <Shell
       brand={brand}
+      markSrc="/art/ff-emblem.png"
       sidebar={sidebar}
       topRight={
         snapshot.onboardingComplete ? (
@@ -102,6 +122,13 @@ export default function App() {
           </Link>
         ) : undefined
       }
+      rail={
+        <SuiteNotepad
+          title={i18n.t("notepad.title")}
+          hint={i18n.t("notepad.hint")}
+          placeholder={i18n.t("notepad.placeholder")}
+        />
+      }
     >
       {!snapshot.onboardingComplete ? (
         <OnboardingPage />
@@ -109,6 +136,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/lesson/:lessonId" element={<LessonPage />} />
+          <Route path="/credential" element={<CredentialPage />} />
+          <Route path="/terms" element={<TermsPage />} />
           <Route path="/progress" element={<ProgressPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />

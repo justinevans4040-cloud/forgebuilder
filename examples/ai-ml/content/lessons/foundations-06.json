@@ -1,0 +1,59 @@
+{
+  "id": "foundations-06",
+  "moduleId": "foundations",
+  "order": 6,
+  "role": "lesson",
+  "titleKey": "lesson.foundations-06.title",
+  "summaryKey": "lesson.foundations-06.summary",
+  "estimatedMinutes": 32,
+  "blocks": [
+    {
+      "type": "theory",
+      "id": "foundations-06-t",
+      "titleKey": "lesson.foundations-06.theory.title",
+      "bodyKey": "lesson.foundations-06.theory.body"
+    },
+    {
+      "type": "mental_model",
+      "id": "foundations-06-m",
+      "titleKey": "lesson.foundations-06.model.title",
+      "bodyKey": "lesson.foundations-06.model.body"
+    },
+    {
+      "type": "example",
+      "id": "foundations-06-e",
+      "titleKey": "lesson.foundations-06.example.title",
+      "bodyKey": "lesson.foundations-06.example.body"
+    },
+    {
+      "type": "example",
+      "id": "foundations-06-w",
+      "titleKey": "lesson.foundations-06.worked.title",
+      "bodyKey": "lesson.foundations-06.worked.body"
+    },
+    {
+      "type": "simulation",
+      "id": "foundations-06-s",
+      "titleKey": "lesson.foundations-06.sim.title",
+      "simulationId": "foundations-06-sim"
+    },
+    {
+      "type": "check",
+      "id": "foundations-06-c",
+      "titleKey": "lesson.foundations-06.check.title",
+      "assessmentId": "foundations-06-check"
+    },
+    {
+      "type": "terminal_forge",
+      "id": "foundations-06-tf",
+      "titleKey": "lesson.foundations-06.tf.title",
+      "scenarioId": "tf-ai-ml-foundations-06"
+    },
+    {
+      "type": "reflection",
+      "id": "foundations-06-r",
+      "titleKey": "lesson.foundations-06.reflect.title",
+      "promptKey": "lesson.foundations-06.reflect.prompt"
+    }
+  ]
+}

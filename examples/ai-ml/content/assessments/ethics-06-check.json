@@ -1,0 +1,118 @@
+{
+  "id": "ethics-06-check",
+  "lessonId": "ethics-06",
+  "titleKey": "lesson.ethics-06.check.title",
+  "passThreshold": 0.8,
+  "items": [
+    {
+      "id": "q1",
+      "promptKey": "check.ethics-06.q1.prompt",
+      "explanationKey": "check.ethics-06.q1.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.ethics-06.q1.a",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelKey": "check.ethics-06.q1.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.ethics-06.q1.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "promptKey": "check.ethics-06.q2.prompt",
+      "explanationKey": "check.ethics-06.q2.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.ethics-06.q2.a",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelKey": "check.ethics-06.q2.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.ethics-06.q2.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "promptKey": "check.ethics-06.q3.prompt",
+      "explanationKey": "check.ethics-06.q3.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.ethics-06.q3.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "check.ethics-06.q3.b",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelKey": "check.ethics-06.q3.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "promptKey": "check.ethics-06.q4.prompt",
+      "explanationKey": "check.ethics-06.q4.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.ethics-06.q4.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "check.ethics-06.q4.b",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelKey": "check.ethics-06.q4.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "promptKey": "check.ethics-06.q5.prompt",
+      "explanationKey": "check.ethics-06.q5.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.ethics-06.q5.a",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelKey": "check.ethics-06.q5.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.ethics-06.q5.c",
+          "correct": false
+        }
+      ]
+    }
+  ]
+}

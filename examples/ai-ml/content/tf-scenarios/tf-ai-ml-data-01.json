@@ -1,0 +1,11 @@
+{
+  "scenarioId": "tf-ai-ml-data-01",
+  "title": "Features vs leakage scored lab",
+  "mode": "practice",
+  "difficulty": "intro",
+  "objectives": [
+    "Separate feature, label, leak",
+    "Refuse future columns"
+  ],
+  "estimatedMinutes": 18
+}

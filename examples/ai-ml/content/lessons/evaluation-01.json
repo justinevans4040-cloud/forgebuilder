@@ -1,0 +1,59 @@
+{
+  "id": "evaluation-01",
+  "moduleId": "evaluation",
+  "order": 1,
+  "role": "lesson",
+  "titleKey": "lesson.evaluation-01.title",
+  "summaryKey": "lesson.evaluation-01.summary",
+  "estimatedMinutes": 24,
+  "blocks": [
+    {
+      "type": "theory",
+      "id": "evaluation-01-t",
+      "titleKey": "lesson.evaluation-01.theory.title",
+      "bodyKey": "lesson.evaluation-01.theory.body"
+    },
+    {
+      "type": "mental_model",
+      "id": "evaluation-01-m",
+      "titleKey": "lesson.evaluation-01.model.title",
+      "bodyKey": "lesson.evaluation-01.model.body"
+    },
+    {
+      "type": "example",
+      "id": "evaluation-01-e",
+      "titleKey": "lesson.evaluation-01.example.title",
+      "bodyKey": "lesson.evaluation-01.example.body"
+    },
+    {
+      "type": "example",
+      "id": "evaluation-01-w",
+      "titleKey": "lesson.evaluation-01.worked.title",
+      "bodyKey": "lesson.evaluation-01.worked.body"
+    },
+    {
+      "type": "simulation",
+      "id": "evaluation-01-s",
+      "titleKey": "lesson.evaluation-01.sim.title",
+      "simulationId": "evaluation-01-sim"
+    },
+    {
+      "type": "check",
+      "id": "evaluation-01-c",
+      "titleKey": "lesson.evaluation-01.check.title",
+      "assessmentId": "evaluation-01-check"
+    },
+    {
+      "type": "terminal_forge",
+      "id": "evaluation-01-tf",
+      "titleKey": "lesson.evaluation-01.tf.title",
+      "scenarioId": "tf-ai-ml-eval-01"
+    },
+    {
+      "type": "reflection",
+      "id": "evaluation-01-r",
+      "titleKey": "lesson.evaluation-01.reflect.title",
+      "promptKey": "lesson.evaluation-01.reflect.prompt"
+    }
+  ]
+}

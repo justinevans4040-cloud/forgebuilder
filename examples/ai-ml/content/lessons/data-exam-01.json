@@ -1,0 +1,17 @@
+{
+  "id": "data-exam-01",
+  "moduleId": "data-features",
+  "order": 6,
+  "role": "module_exam",
+  "titleKey": "lesson.data-exam-01.title",
+  "summaryKey": "lesson.data-exam-01.summary",
+  "estimatedMinutes": 28,
+  "blocks": [
+    {
+      "type": "check",
+      "id": "data-exam-01-c",
+      "titleKey": "lesson.data-exam-01.check.title",
+      "assessmentId": "data-exam-01-check"
+    }
+  ]
+}

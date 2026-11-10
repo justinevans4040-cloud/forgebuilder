@@ -1,0 +1,118 @@
+{
+  "id": "mlops-07-check",
+  "lessonId": "mlops-07",
+  "titleKey": "lesson.mlops-07.check.title",
+  "passThreshold": 0.8,
+  "items": [
+    {
+      "id": "q1",
+      "promptKey": "check.mlops-07.q1.prompt",
+      "explanationKey": "check.mlops-07.q1.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.mlops-07.q1.a",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelKey": "check.mlops-07.q1.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.mlops-07.q1.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "promptKey": "check.mlops-07.q2.prompt",
+      "explanationKey": "check.mlops-07.q2.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.mlops-07.q2.a",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelKey": "check.mlops-07.q2.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.mlops-07.q2.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "promptKey": "check.mlops-07.q3.prompt",
+      "explanationKey": "check.mlops-07.q3.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.mlops-07.q3.a",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelKey": "check.mlops-07.q3.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.mlops-07.q3.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "promptKey": "check.mlops-07.q4.prompt",
+      "explanationKey": "check.mlops-07.q4.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.mlops-07.q4.a",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelKey": "check.mlops-07.q4.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.mlops-07.q4.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "promptKey": "check.mlops-07.q5.prompt",
+      "explanationKey": "check.mlops-07.q5.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.mlops-07.q5.a",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelKey": "check.mlops-07.q5.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.mlops-07.q5.c",
+          "correct": false
+        }
+      ]
+    }
+  ]
+}

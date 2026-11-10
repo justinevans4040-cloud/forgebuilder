@@ -1,0 +1,118 @@
+{
+  "id": "foundations-03-check",
+  "lessonId": "foundations-03",
+  "titleKey": "lesson.foundations-03.check.title",
+  "passThreshold": 0.8,
+  "items": [
+    {
+      "id": "q1",
+      "promptKey": "check.foundations-03.q1.prompt",
+      "explanationKey": "check.foundations-03.q1.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.foundations-03.q1.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "check.foundations-03.q1.b",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelKey": "check.foundations-03.q1.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "promptKey": "check.foundations-03.q2.prompt",
+      "explanationKey": "check.foundations-03.q2.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.foundations-03.q2.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "check.foundations-03.q2.b",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelKey": "check.foundations-03.q2.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "promptKey": "check.foundations-03.q3.prompt",
+      "explanationKey": "check.foundations-03.q3.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.foundations-03.q3.a",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelKey": "check.foundations-03.q3.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.foundations-03.q3.c",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "promptKey": "check.foundations-03.q4.prompt",
+      "explanationKey": "check.foundations-03.q4.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.foundations-03.q4.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "check.foundations-03.q4.b",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "labelKey": "check.foundations-03.q4.c",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "promptKey": "check.foundations-03.q5.prompt",
+      "explanationKey": "check.foundations-03.q5.explain",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "check.foundations-03.q5.a",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "labelKey": "check.foundations-03.q5.b",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "labelKey": "check.foundations-03.q5.c",
+          "correct": false
+        }
+      ]
+    }
+  ]
+}

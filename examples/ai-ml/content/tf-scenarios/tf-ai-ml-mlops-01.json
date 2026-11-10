@@ -1,0 +1,11 @@
+{
+  "scenarioId": "tf-ai-ml-mlops-01",
+  "title": "Owners and drift scored lab",
+  "mode": "practice",
+  "difficulty": "intro",
+  "objectives": [
+    "Name owners",
+    "Spot drift that is not train loss"
+  ],
+  "estimatedMinutes": 18
+}

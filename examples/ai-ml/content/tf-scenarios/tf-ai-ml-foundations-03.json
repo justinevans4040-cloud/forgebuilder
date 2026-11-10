@@ -1,0 +1,11 @@
+{
+  "scenarioId": "tf-ai-ml-foundations-03",
+  "title": "When-not-to-use-ML scored lab",
+  "mode": "practice",
+  "difficulty": "core",
+  "objectives": [
+    "Recognize stop signs",
+    "Choose rule, wait, or refuse"
+  ],
+  "estimatedMinutes": 18
+}

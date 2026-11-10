@@ -1,0 +1,11 @@
+{
+  "scenarioId": "tf-ai-ml-ethics-02",
+  "title": "Consent and appeal scored lab",
+  "mode": "practice",
+  "difficulty": "core",
+  "objectives": [
+    "Reject fake consent",
+    "Require timed human appeal"
+  ],
+  "estimatedMinutes": 18
+}

@@ -1,0 +1,17 @@
+{
+  "id": "ethics-exam-01",
+  "moduleId": "ethics",
+  "order": 8,
+  "role": "module_exam",
+  "titleKey": "lesson.ethics-exam-01.title",
+  "summaryKey": "lesson.ethics-exam-01.summary",
+  "estimatedMinutes": 28,
+  "blocks": [
+    {
+      "type": "check",
+      "id": "ethics-exam-01-c",
+      "titleKey": "lesson.ethics-exam-01.check.title",
+      "assessmentId": "ethics-exam-01-check"
+    }
+  ]
+}

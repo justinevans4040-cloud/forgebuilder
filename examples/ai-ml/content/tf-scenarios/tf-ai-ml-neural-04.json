@@ -1,0 +1,11 @@
+{
+  "scenarioId": "tf-ai-ml-neural-04",
+  "title": "Neuron and backprop scored lab",
+  "mode": "practice",
+  "difficulty": "core",
+  "objectives": [
+    "Apply the method on a concrete case",
+    "Refuse the hype answer"
+  ],
+  "estimatedMinutes": 18
+}
