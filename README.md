@@ -5,7 +5,7 @@ Internal **ForgeFront Systems** app factory. Generate subject learning apps from
 ```bash
 npm install
 npm run build
-npx forge new ai-ml
+npm run forge -- new <app-id> --subject <subject-package-directory>
 npm run check
 npx playwright install chromium
 npm run smoketest
@@ -15,7 +15,7 @@ Company name is exactly **ForgeFront Systems**. Category ids (e.g. `ai-ml`) are 
 
 ## What this does
 
-- `forge new <app-id>` scaffolds bilingual Electron/React apps under `examples/`
+- `forge new <app-id> --subject <directory>` scaffolds bilingual Electron/React apps from a supplied subject package under `examples/`
 - Shared packages: schema, design tokens (red/black/white), lesson engine, learner state, TF SDK (preview handoff only), store packaging gates
 - `forge validate` checks manifests, lesson flow, bilingual EN/ES parity, packaging blockers
 

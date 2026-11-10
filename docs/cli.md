@@ -1,7 +1,7 @@
 # CLI
 
 ```
-forge new <app-id>
+forge new <app-id> --subject <directory>
 forge add lesson|assessment|simulation|terminal-lab <id>
 forge validate [path]
 forge doctor
