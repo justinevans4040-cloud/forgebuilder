@@ -30,3 +30,6 @@ Company name is exactly **ForgeFront Systems**. Category ids (e.g. `ai-ml`) are 
 - `docs/architecture.md`
 - `docs/cli.md`
 - `docs/quality-gates.md`
+
+## Repository Operations Template
+This repository follows the standard operating files: STATUS.md, ROADMAP.md, CHANGELOG.md, CONTRIBUTING.md, SECURITY.md, GOVERNANCE.md, and REPO_TEMPLATE.md.
