@@ -1,0 +1,25 @@
+{
+  "id": "group-check",
+  "lessonId": "group",
+  "titleKey": "lesson.group.check.title",
+  "passThreshold": 0.8,
+  "items": [
+    {
+      "id": "q1",
+      "promptKey": "lesson.group.q",
+      "explanationKey": "lesson.group.answer",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "lesson.group.a",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelKey": "lesson.group.b",
+          "correct": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "where",
+  "moduleId": "filtering",
+  "order": 1,
+  "titleKey": "lesson.where.title",
+  "summaryKey": "lesson.where.summary",
+  "estimatedMinutes": 20,
+  "blocks": [
+    {
+      "type": "theory",
+      "id": "theory",
+      "titleKey": "lesson.where.theory.title",
+      "bodyKey": "lesson.where.theory.body"
+    },
+    {
+      "type": "mental_model",
+      "id": "model",
+      "titleKey": "lesson.where.model.title",
+      "bodyKey": "lesson.where.model.body"
+    },
+    {
+      "type": "example",
+      "id": "example",
+      "titleKey": "lesson.where.example.title",
+      "bodyKey": "lesson.where.example.body"
+    },
+    {
+      "type": "check",
+      "id": "check",
+      "titleKey": "lesson.where.check.title",
+      "assessmentId": "where-check"
+    },
+    {
+      "type": "reflection",
+      "id": "reflection",
+      "titleKey": "lesson.where.reflect.title",
+      "promptKey": "lesson.where.reflect.prompt"
+    }
+  ]
+}

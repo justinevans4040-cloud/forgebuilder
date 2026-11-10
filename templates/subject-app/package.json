@@ -2,7 +2,7 @@
   "name": "{{APP_ID}}-app",
   "private": true,
   "version": "0.1.0",
-  "description": "{{APP_TITLE}} — ForgeFront Systems subject learning app (category id {{APP_ID}})",
+  "description": "{{APP_TITLE}} \u2014 ForgeFront Systems subject learning app (category id {{APP_ID}})",
   "author": "ForgeFront Systems",
   "type": "module",
   "main": "electron/main.cjs",
@@ -29,7 +29,8 @@
     "@forgefront/ui-components": "0.1.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.30.0"
+    "react-router-dom": "^6.30.0",
+    "sql.js": "^1.13.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.18",
@@ -42,6 +43,7 @@
     "vite": "^6.2.0",
     "vitest": "^3.0.8",
     "wait-on": "^8.0.2",
-    "@playwright/test": "^1.51.0"
+    "@playwright/test": "^1.51.0",
+    "@types/sql.js": "^1.4.9"
   }
 }

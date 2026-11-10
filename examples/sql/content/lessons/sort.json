@@ -1,0 +1,40 @@
+{
+  "id": "sort",
+  "moduleId": "filtering",
+  "order": 1,
+  "titleKey": "lesson.sort.title",
+  "summaryKey": "lesson.sort.summary",
+  "estimatedMinutes": 20,
+  "blocks": [
+    {
+      "type": "theory",
+      "id": "theory",
+      "titleKey": "lesson.sort.theory.title",
+      "bodyKey": "lesson.sort.theory.body"
+    },
+    {
+      "type": "mental_model",
+      "id": "model",
+      "titleKey": "lesson.sort.model.title",
+      "bodyKey": "lesson.sort.model.body"
+    },
+    {
+      "type": "example",
+      "id": "example",
+      "titleKey": "lesson.sort.example.title",
+      "bodyKey": "lesson.sort.example.body"
+    },
+    {
+      "type": "check",
+      "id": "check",
+      "titleKey": "lesson.sort.check.title",
+      "assessmentId": "sort-check"
+    },
+    {
+      "type": "reflection",
+      "id": "reflection",
+      "titleKey": "lesson.sort.reflect.title",
+      "promptKey": "lesson.sort.reflect.prompt"
+    }
+  ]
+}

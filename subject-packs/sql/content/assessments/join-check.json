@@ -1,0 +1,25 @@
+{
+  "id": "join-check",
+  "lessonId": "join",
+  "titleKey": "lesson.join.check.title",
+  "passThreshold": 0.8,
+  "items": [
+    {
+      "id": "q1",
+      "promptKey": "lesson.join.q",
+      "explanationKey": "lesson.join.answer",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "lesson.join.a",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelKey": "lesson.join.b",
+          "correct": false
+        }
+      ]
+    }
+  ]
+}

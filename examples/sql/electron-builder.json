@@ -1,0 +1,28 @@
+{
+  "appId": "com.forgefrontsystems.sql",
+  "productName": "SQL",
+  "electronVersion": "34.3.0",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*"
+  ],
+  "win": {
+    "target": ["nsis", "appx"],
+    "icon": "assets/icons/app.ico"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true
+  },
+  "appx": {
+    "identityName": "ForgeFrontSystems.sql.Placeholder",
+    "publisher": "CN=ForgeFront Systems",
+    "publisherDisplayName": "ForgeFront Systems",
+    "applicationId": "sql",
+    "displayName": "SQL"
+  },
+  "publish": null
+}

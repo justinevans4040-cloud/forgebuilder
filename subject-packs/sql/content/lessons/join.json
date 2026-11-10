@@ -1,0 +1,40 @@
+{
+  "id": "join",
+  "moduleId": "joins",
+  "order": 1,
+  "titleKey": "lesson.join.title",
+  "summaryKey": "lesson.join.summary",
+  "estimatedMinutes": 20,
+  "blocks": [
+    {
+      "type": "theory",
+      "id": "theory",
+      "titleKey": "lesson.join.theory.title",
+      "bodyKey": "lesson.join.theory.body"
+    },
+    {
+      "type": "mental_model",
+      "id": "model",
+      "titleKey": "lesson.join.model.title",
+      "bodyKey": "lesson.join.model.body"
+    },
+    {
+      "type": "example",
+      "id": "example",
+      "titleKey": "lesson.join.example.title",
+      "bodyKey": "lesson.join.example.body"
+    },
+    {
+      "type": "check",
+      "id": "check",
+      "titleKey": "lesson.join.check.title",
+      "assessmentId": "join-check"
+    },
+    {
+      "type": "reflection",
+      "id": "reflection",
+      "titleKey": "lesson.join.reflect.title",
+      "promptKey": "lesson.join.reflect.prompt"
+    }
+  ]
+}

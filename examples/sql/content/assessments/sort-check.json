@@ -1,0 +1,25 @@
+{
+  "id": "sort-check",
+  "lessonId": "sort",
+  "titleKey": "lesson.sort.check.title",
+  "passThreshold": 0.8,
+  "items": [
+    {
+      "id": "q1",
+      "promptKey": "lesson.sort.q",
+      "explanationKey": "lesson.sort.answer",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "lesson.sort.a",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelKey": "lesson.sort.b",
+          "correct": false
+        }
+      ]
+    }
+  ]
+}

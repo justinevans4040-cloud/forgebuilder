@@ -1,0 +1,25 @@
+{
+  "id": "select-check",
+  "lessonId": "select",
+  "titleKey": "lesson.select.check.title",
+  "passThreshold": 0.8,
+  "items": [
+    {
+      "id": "q1",
+      "promptKey": "lesson.select.q",
+      "explanationKey": "lesson.select.answer",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "lesson.select.a",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelKey": "lesson.select.b",
+          "correct": false
+        }
+      ]
+    }
+  ]
+}

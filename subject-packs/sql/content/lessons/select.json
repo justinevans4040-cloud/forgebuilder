@@ -1,0 +1,40 @@
+{
+  "id": "select",
+  "moduleId": "foundations",
+  "order": 1,
+  "titleKey": "lesson.select.title",
+  "summaryKey": "lesson.select.summary",
+  "estimatedMinutes": 20,
+  "blocks": [
+    {
+      "type": "theory",
+      "id": "theory",
+      "titleKey": "lesson.select.theory.title",
+      "bodyKey": "lesson.select.theory.body"
+    },
+    {
+      "type": "mental_model",
+      "id": "model",
+      "titleKey": "lesson.select.model.title",
+      "bodyKey": "lesson.select.model.body"
+    },
+    {
+      "type": "example",
+      "id": "example",
+      "titleKey": "lesson.select.example.title",
+      "bodyKey": "lesson.select.example.body"
+    },
+    {
+      "type": "check",
+      "id": "check",
+      "titleKey": "lesson.select.check.title",
+      "assessmentId": "select-check"
+    },
+    {
+      "type": "reflection",
+      "id": "reflection",
+      "titleKey": "lesson.select.reflect.title",
+      "promptKey": "lesson.select.reflect.prompt"
+    }
+  ]
+}

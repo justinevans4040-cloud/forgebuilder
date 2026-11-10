@@ -1,0 +1,25 @@
+{
+  "id": "where-check",
+  "lessonId": "where",
+  "titleKey": "lesson.where.check.title",
+  "passThreshold": 0.8,
+  "items": [
+    {
+      "id": "q1",
+      "promptKey": "lesson.where.q",
+      "explanationKey": "lesson.where.answer",
+      "choices": [
+        {
+          "id": "a",
+          "labelKey": "lesson.where.a",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "labelKey": "lesson.where.b",
+          "correct": false
+        }
+      ]
+    }
+  ]
+}
